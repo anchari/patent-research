@@ -26,9 +26,18 @@ def build_query(assignee_name: str, keywords: list[str]) -> str:
     if not keywords:
         return assignee_clause
     title_clauses = " OR ".join(
-        f"applicationMetaData.inventionTitle:{kw}*" for kw in keywords
+        f"applicationMetaData.inventionTitle:{_title_term(kw)}" for kw in keywords
     )
     return f"{assignee_clause} AND ({title_clauses})"
+
+
+def _title_term(keyword: str) -> str:
+    # Unquoted multi-word terms only scope the first word to the title; the rest
+    # match any field, which floods results. Quote phrases; wildcard single words.
+    words = keyword.replace('"', "").split()
+    if len(words) == 1:
+        return f"{words[0]}*"
+    return '"' + " ".join(words) + '"'
 
 
 def fetch_applications(assignee_name: str, api_key: str, keywords: list[str]) -> list[dict]:

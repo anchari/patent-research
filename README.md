@@ -22,8 +22,9 @@ The workflow is driven by a **Claude Code skill** (`/patent-search`) that handle
 1. Company disambiguation    [Claude]   Query USPTO to find all legal entity names for the
                                         company. Confirm with user which to include.
 
-2. Keyword generation        [Claude]   Propose technical synonyms and related terms for
-                                        the subject area. Confirm with user before searching.
+2. Keyword generation        [Claude]   Propose short title keywords (USPTO search) and
+                                        fuller relevance concepts (abstract review).
+                                        Confirm with user before searching.
 
 3. Patent discovery          [Script]   fetch_patents.py queries USPTO ODP API by assignee
                                         name (+ optional title keywords for large filers).
@@ -125,7 +126,7 @@ python3 fetch_patents.py "Apple Inc" $USPTO_API_KEY \
   --output apple_audio_app_numbers.txt
 ```
 
-**Hard cap:** exits with an error if the query matches more than 500 results. Use `--keywords` to narrow by invention title for large filers.
+**Hard cap:** exits with an error if the query matches more than 500 results. Use `--keywords` to narrow by invention title for large filers. Single-word keywords match as prefixes (`antenna` matches `antennas`); multi-word keywords match as exact phrases within the title, so keep them short (1–3 words).
 
 ### fetch_metadata.py
 

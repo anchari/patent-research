@@ -96,19 +96,18 @@ Pre-select the most obvious matches. Wait for the user's confirmation before con
 
 ## Step 2 — Generate and confirm search terms
 
-Before searching, generate a comprehensive set of search terms that cover the stated subject area. Patent terminology often differs from common usage, so include:
-- The exact phrase the user gave
-- Technical synonyms and related terms
-- Upstream/downstream concepts (e.g., "mesh topology" if the topic is "wireless mesh")
-- Alternative naming conventions used in academic or standards literature
+Before searching, generate two kinds of terms for the subject area. Patent terminology often differs from common usage, so draw on technical synonyms, upstream/downstream concepts (e.g., "mesh topology" if the topic is "wireless mesh") and naming conventions from academic or standards literature.
 
-Present the terms to the user in a compact list:
+- **Title keywords (used in the USPTO search):** 1–3 words each, in the vocabulary patent titles actually use (e.g., "remote assistance", "teleoperation", "mesh network"). Single words match as prefixes ("antenna" matches "antennas"); multi-word terms match as exact phrases within the title, so a long, descriptive phrase finds nothing. No punctuation or parenthetical acronyms. Favor broad, common terms that over-include: the abstract review in Step 4 is the real relevance gate. Aim for 4–10.
+- **Relevance concepts (used only in the Step 4 abstract review):** fuller descriptions of what counts as in scope (e.g., "remote vehicle assistance over wireless links"). Never put these in the USPTO query.
+
+Present both lists to the user:
 
 > Here are the search terms I'll use to find patents related to **[subject area]** for **[Company Name]**:
-> - [term 1]
-> - [term 2]
-> - [term 3]
-> ...
+>
+> **Title keywords (USPTO search):** [term 1], [term 2], [term 3], ...
+>
+> **Relevance concepts (abstract review):** [concept 1], [concept 2], ...
 >
 > Should I proceed with these, or would you like to add, remove, or change any terms?
 
@@ -141,11 +140,13 @@ Collect all `applicationNumberText` values. **Deduplicate** across queries.
 ```bash
 # Narrow by title keywords — treat this as approximate, not as a relevance filter
 curl -s --get \
-  --data-urlencode 'q=assignmentBag.assigneeBag.assigneeNameText:"[Entity Name]" AND (applicationMetaData.inventionTitle:[search term] OR applicationMetaData.inventionTitle:[synonym])' \
+  --data-urlencode 'q=assignmentBag.assigneeBag.assigneeNameText:"[Entity Name]" AND (applicationMetaData.inventionTitle:[single-word keyword]* OR applicationMetaData.inventionTitle:"[multi-word keyword]")' \
   --data-urlencode "limit=100" \
   "https://api.uspto.gov/api/v1/patent/applications/search" \
   -H "X-Api-Key: [API_KEY]"
 ```
+
+Prefer `fetch_patents.py --keywords`, which builds this query correctly. In hand-built queries, always quote multi-word keywords: unquoted, only the first word is matched against the title and the rest match any field, which floods the results (an unquoted five-word term matched 623 of Waymo's ~3,400 filings, mostly unrelated; quoted "remote assistance" matched 34, all relevant).
 
 Use broad keywords that over-include rather than under-include — the abstract review in Step 4 is the real relevance gate. Title keywords only determine which patents get evaluated; they do not determine which patents are retained.
 
@@ -189,7 +190,7 @@ Extract the abstract text from the page. Fetch in batches with a short delay (0.
 
 **Assignee verification:** Check `assignmentBag[].assigneeBag[].assigneeNameText` and confirm at least one entry matches the confirmed entities. Discard if it doesn't.
 
-**Relevance filter:** Base the relevance decision on the **abstract**, not the title. Titles are written to be broad and claim-covering; they often match search terms that don't reflect the invention's actual subject. The abstract describes what the invention actually does and is the correct basis for inclusion or exclusion.
+**Relevance filter:** Base the relevance decision on the **abstract**, not the title. Titles are written to be broad and claim-covering; they often match search terms that don't reflect the invention's actual subject. The abstract describes what the invention actually does and is the correct basis for inclusion or exclusion. Judge each abstract against the confirmed relevance concepts from Step 2.
 
 Read each abstract and ask: does this patent address a problem or technique within the stated subject area? If not, discard it regardless of what the title says.
 
