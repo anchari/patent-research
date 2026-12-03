@@ -8,7 +8,7 @@ This workflow generates a plain-English portfolio analysis for any company's pat
 
 Researching a company's patent portfolio in a given technology area is slow, manual work: you have to find every legal entity name the company has filed under (including acquired subsidiaries), search USPTO by assignee, weed out irrelevant results that title-keyword searches inevitably drag in, read dense legal-language abstracts to figure out what each patent actually does, and then synthesize all of that into something a human can use for competitive/technical analysis. This repo automates the mechanical/slow parts and pairs them with an LLM for the parts that need judgment.
 
-It's a hybrid Python scripts + Claude Code skill workflow (`/patent-search [company] | [subject]`) — see the full step-by-step breakdown below. Two example runs are committed: Tropos Networks (62 wireless-networking patents, 2005–2017) and Waymo LLC (29 issued patents and 5 pending applications in vehicular wireless communications, 2015–2025, with a full narrative report and a comparison against Tesla).
+It's a hybrid Python scripts + Claude Code skill workflow (`/patent-search [company] | [subject]`) — see the full step-by-step breakdown below. One example report is committed: Waymo LLC's vehicular wireless communications portfolio (29 issued patents and 5 pending applications, 2015–2025), compared against Tesla, as Markdown and HTML.
 
 See `PRD.md` for use cases, requirements and the roadmap (including backlog and future ideas), and `DESIGN.md` for the full system design, data sources and known limitations (e.g., the 404-as-empty-result quirk in the USPTO API, fragility of Google Patents scraping).
 
@@ -158,15 +158,12 @@ Shared helper that every USPTO ODP request goes through (both scripts above and 
 
 Output files are stored in `data/`. Each run produces three files with the same base name:
 - `[company-slug]-[subject-slug]-patents.csv` — structured data (number, title, category, summary, inventors, year, status, filed, total_claims, independent_claims, shortest_independent_words, claim_breadth; claim columns are filled for issued patents only). `status` is "Issued" or "Published Application (Pending)" ("Published Application (Abandoned)" only on request)
-- `[company-slug]-[subject-slug]-report.md` — narrative analysis (overview with filing-activity chart, innovation areas, gaps, experimental portfolio strength from issued-patent claims, coverage of issued patents vs. pending applications, optional competitive comparison, key inventor profiles, patent-reference appendix)
+- `[company-slug]-[subject-slug]-report.md` — narrative analysis (short headline, innovation areas, gaps, optional competitive comparison, key inventor profiles, summary, patent-reference appendix, and a portfolio-details appendix with the filing-activity chart, origin, experimental portfolio strength and coverage of issued patents vs. pending applications)
 - `[company-slug]-[subject-slug]-competitors-patents.csv` — only when competitors are given: competitor filings mapped to the same categories (at most 3 competitors, 100 filings each)
 
-Coverage limits: the USPTO data only shows issued patents and published applications. Unpublished nonprovisionals (roughly the last 18 months of filings), provisional applications and foreign filings are not visible, so each report includes a coverage section and, where available, reconciles counts against the company's 10-K or S-1 disclosure.
+Coverage limits: the USPTO data only shows issued patents and published applications. Unpublished nonprovisionals (roughly the last 18 months of filings), provisional applications and foreign filings are not visible, so each report includes a coverage section (in its portfolio-details appendix) and, where available, reconciles counts against the company's 10-K or S-1 disclosure.
 - `[company-slug]-[subject-slug]-report.html` — same report as a self-contained HTML file
 
 | File | Description |
 |---|---|
-| `data/tropos-networks-inc-wireless-patents.csv` | 62 issued patents assigned to Tropos Networks, Inc. (wireless networking, 2005–2017) |
-| `data/waymo-llc-wireless-communications-v2-patents.csv` | 29 issued patents and 5 pending applications assigned to Waymo LLC (vehicular wireless communications, 2015–2025) |
-| `data/waymo-llc-wireless-communications-v2-competitors-patents.csv` | 5 issued Tesla, Inc. patents in the same scope, for the competitor comparison |
-| `data/waymo-llc-wireless-communications-v2-report.md` | Narrative analysis of Waymo's vehicular wireless communications portfolio, compared against Tesla (also as `.html`) |
+| `data/waymo-llc-wireless-communications-v2-report.md` | Example report: Waymo's vehicular wireless communications portfolio, compared against Tesla (also as `.html`). The run's CSVs aren't published. |

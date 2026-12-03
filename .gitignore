@@ -16,8 +16,5 @@ __pycache__/
 *-patents.csv
 *-report.md
 *-report.html
-!data/tropos-networks-inc-wireless-patents.csv
-!data/waymo-llc-wireless-communications-v2-patents.csv
-!data/waymo-llc-wireless-communications-v2-competitors-patents.csv
 !data/waymo-llc-wireless-communications-v2-report.md
 !data/waymo-llc-wireless-communications-v2-report.html

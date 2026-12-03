@@ -78,7 +78,7 @@ This PRD covers the product as a whole. The web app PRD covers that interface's 
 - **FR-16.** Experimental portfolio-strength analysis for issued patents only: total and independent claims, shortest independent claim length, and a Broad / Moderate / Narrow breadth rating from reading the broadest independent claim.
 
 ### Outputs
-- **FR-17.** Produce a CSV and a narrative report in Markdown and self-contained, annotatable HTML, with sections in this order: overview with filing chart; where the company innovates; where it doesn't; portfolio strength (experimental); coverage; competitive comparison (optional); key inventors; summary; patent-reference appendix.
+- **FR-17.** Produce a CSV and a narrative report in Markdown and self-contained, annotatable HTML, with sections in this order: a short headline on the inventions; where the company innovates; where it doesn't; competitive comparison (optional, focused on how the inventions differ); key inventors; summary; patent-reference appendix; portfolio-details appendix (filing chart, origin and filing pattern, portfolio strength (experimental), coverage, competitor filing trends). The writing describes each invention specifically and doesn't infer value or strategy from gaps in the record.
 - **FR-18.** If competitors were compared, produce a separate competitor CSV.
 
 ### Planned requirements (not yet implemented)
@@ -114,7 +114,7 @@ This PRD covers the product as a whole. The web app PRD covers that interface's 
 
   Enforced in `odp_client.py`, and in the skill's rules for ad hoc calls.
 - **Polite Google Patents scraping:** sequential, with a delay between requests.
-- **Privacy:** research outputs are gitignored by default, and only the designated example runs (Tropos, Waymo) are published. Public docs use generic examples, never the companies the owner has researched. API keys live only in the gitignored `.env`.
+- **Privacy:** research outputs are gitignored by default, and only the designated example report (Waymo, Markdown and HTML) is published. Public docs use generic examples, never the companies the owner has researched. API keys live only in the gitignored `.env`.
 - **Honesty about uncertainty:** reports state their data date, label inferences as inferences, and mark experimental analyses as experimental.
 - **Partial-failure tolerance:** one failed fetch doesn't abort a run.
 - **CLI stability:** script flags and output formats stay backward compatible.
@@ -141,19 +141,20 @@ This PRD covers the product as a whole. The web app PRD covers that interface's 
 | Status labels and coverage section (issued vs. published, provisional, confidential, foreign) | Nov 2026 | FR-6 to FR-9 |
 | 10-K/S-1 patent-count reconciliation | Nov 2026 | FR-8 |
 | Report section reorder (findings first, coverage after) | Nov 2026 | FR-17 |
+| Invention-first report structure and writing rules; mechanics moved to a portfolio-details appendix; Discussion section for comment replies | Dec 2026 | FR-17 |
 | Strategic-direction inference for startups | Nov 2026 | FR-12 |
 | Filing-activity chart with new families vs. continuations | Nov 2026 | FR-14; replaces the earlier "trend analysis" idea |
 | Competitor comparison | Nov 2026 | FR-15; replaces the earlier "portfolio comparison" idea |
 | Claim-breadth analysis, issued patents only (experimental) | Nov 2026 | FR-16; not yet validated on a real run |
 | Rate-limited ODP client | Nov 2026 | Non-functional requirements |
 | Research outputs private by default | Nov 2026 | Non-functional requirements |
+| Published example refreshed: Waymo v2 report with Tesla comparison; Tropos example and example CSVs removed | Dec 2026 | Was N-5 |
 
 ### Next
 
 - **N-1. Validate the claim-breadth analysis** on a real run, tune the Broad / Moderate / Narrow rubric, then decide whether to drop the "experimental" label.
 - **N-3. `fetch_claims.py` script:** move claim fetching (Google Patents first, ODP Documents API fallback) out of ad hoc code into a script, like the other fetch steps.
 - **N-4. Chart and report-rendering helper:** a script that builds the filing-activity SVG and the HTML report, instead of generating them ad hoc on each run.
-- **N-5. Refresh the published examples** (Tropos, Waymo) to the current report format.
 - **N-6. Exact families and live continuations (PR-1):** the cheapest of the new capabilities, since the data is already fetched.
 
 ### Backlog

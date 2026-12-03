@@ -260,7 +260,7 @@ The CSV must have exactly these columns in this order:
 | `total_claims` | Number of claims as issued (blank for published applications) |
 | `independent_claims` | Number of independent claims (blank for published applications) |
 | `shortest_independent_words` | Word count of the shortest independent claim (blank for published applications) |
-| `claim_breadth` | "Broad", "Moderate" or "Narrow" (see Section 3 of Step 8); blank for published applications |
+| `claim_breadth` | "Broad", "Moderate" or "Narrow" (see "Portfolio strength" in Appendix B, Step 8); blank for published applications |
 
 Properly escape any commas or quotes within field values (standard CSV quoting).
 
@@ -276,140 +276,114 @@ Save a Markdown report to the **current working directory** named:
 ```
 (e.g., `waymo-llc-wireless-communications-report.md`)
 
-The report sections, in this order:
+The report leads with the inventions. Filing mechanics (counts per year, lapses, origin, claim strength, coverage) go in Appendix B, not the opening sections. Sections, in this order:
 
-1. Header and overview
+1. Header and headline
 2. Where [Company] is innovating
 3. Where [Company] is not innovating
-4. Portfolio strength (experimental)
-5. Coverage: issued patents vs. pending applications
-6. Competitive comparison (only if competitors were given)
-7. Key inventors and their areas of specialization
-8. Summary
-9. Appendix: patent reference
+4. Competitive comparison (only if competitors were given)
+5. Key inventors and their areas of specialization
+6. Summary
+7. Appendix A: Patent reference
+8. Appendix B: Portfolio details (filing activity, origin and filing pattern, portfolio strength, coverage, competitor filing trends)
 
-**Header and overview**
+**Writing rules (apply to every section)**
+
+- **Describe inventions, not themes.** Say what each family or patent does or claims, in plain terms. When a group has several patents, use one bullet per patent or family rather than one long sentence, so it's clear which patent covers what.
+- **Don't group unrelated work.** Put separate inventions under separate headings, even if they share a category label. For example, using a radio as a sensor and using a sensor as a data link are different things.
+- **Be precise in counts and claims.** Write "about half of the filings (15 of 34) cover data links between rotating sensors and the vehicle body", not "the patents are about a problem inside its sensors".
+- **No editorializing.** Don't call one area "less conventional", "mature" or "strategic" without a stated basis. Don't attach a conclusion that restates the premise (e.g., "these patents are what drive its patents").
+- **When the idea is common, say what's specific.** If the patent's subject is familiar (passenger Wi-Fi, Bluetooth phone detection), say so and state the specific implementation it claims.
+- **Don't infer value or strategy from what's missing.** A missing area may reflect trade secrets, purchased components or industry standards. Offer those as possibilities, not conclusions. Don't say a company "buys" things it can't buy, such as standards or carrier networks.
+- **Names in the main text:** last names only (e.g., "Rosenband, Droz and Wang"). Full names belong in the inventor section and Appendix A.
+- **Keep it on the inventions.** Leave out background details about people that don't help explain the invention, especially outside the inventor section.
+
+**Header and headline**
 ```
 # [Company] — [Subject Area] Patent Portfolio
-> Analysis based on N issued U.S. patents and M published, pending U.S. applications, YYYY–YYYY, as visible in USPTO records on [date]. Not included: unpublished applications, provisionals, and foreign filings.
+> Analysis based on N issued U.S. patents and M published, pending U.S. applications, YYYY–YYYY, as visible in USPTO records on [date]. Not included: unpublished applications, provisionals, and foreign filings. [Scope and exclusions, and competitor counts, if any.]
 ```
 
 Always give issued and published-application counts separately; never combine them into one "patents" number. In the narrative, call an application an application, not a patent.
 
-Follow with 2–3 intro paragraphs: the headline finding, the portfolio's origin (home-grown vs. acquired, from assignment records), and what it says about the company's direction (see "Inferring strategic direction" below). End the overview with the filing-activity chart.
+Follow with one short paragraph or list: the largest theme with its share of filings, then the other groups with counts. For startups and small portfolios, one sentence on where the company appears to be heading may be added here (see "Inferring strategic direction"); the evidence goes in Appendix B. Nothing else: no origin, filing trends, lapses or chart here.
 
 Qualify any headline or summary claim that depends on absence (e.g., "no invention originated at X", "X is not patenting Y") as applying to the public record.
 
-**Filing-activity chart** (end of overview)
-
-Count CSV rows by year of the `filed` date, stacked by status (Issued / Published Application (Pending)). Mark the most recent ~18 months, from the run date, as incomplete: most filings from that window are not public yet, so an apparent drop-off there is an artifact, not a slowdown. Say so in a caption. The caption should also note that continuations are counted in the year they were filed, so heavy continuation activity inflates later years. If invention families were identified (same title or continuation chain), also mark new families per year (first filing in each family) as a line or dots over the bars, and add a `New families` column to the table. The split separates new invention from continuations that widen claim coverage, which is often the more telling trend. Then add one or two sentences reading the trend: ramp-up, plateau, or bursts tied to funding rounds, product launches or acquisitions where known.
-- **Markdown:** a compact table, `Year | Issued | Published (pending) | Total`.
-- **HTML:** an inline SVG bar chart generated by a short script (no external libraries, so the file stays self-contained), with the incomplete window shaded and labelled. Follow the `dataviz` skill for colors, axes and labels if it's available.
-- **With competitors:** add a second chart with one line per company (total filings per year) on shared axes, and the same incomplete-window shading.
-
 **Inferring strategic direction**
 
-For startups and other small, focused portfolios (one company, a few inventor teams, roughly under 150 filings), the patents are a strong signal of business direction, and the report should draw that out. Look for:
+For startups and other small, focused portfolios (one company, a few inventor teams, roughly under 150 filings), the patents are a strong signal of business direction. Look for:
 - **Vocabulary shifts** over filing years (e.g., "hub" and "data source" giving way to "user equipment" and "carrier"), which signal a change of product or customer.
 - **New inventor teams** appearing and old ones disappearing: new hires, acquisitions, or abandoned efforts.
 - **Areas that stop receiving new inventions** and get only continuations.
 - **Continuation intensity:** families continued repeatedly are ones the company is defending.
 - **Recent provisional titles** (Step 3) as the earliest hint of what comes next.
 
-Tie each inference to specific filings and dates, and state it as an inference.
+Tie each inference to specific filings and dates, state it as an inference, and put the supporting detail in Appendix B.
 
-For large companies (many business units, hundreds or thousands of filings), don't infer corporate strategy from patents. Filing volume reflects legal budgets, acquisitions and many separate teams. Limit observations to trends within the searched subject area, and say why the inference is weaker.
+For large companies (many business units, hundreds or thousands of filings), don't infer corporate strategy from patents. Filing volume reflects legal budgets, acquisitions and many separate teams. Limit observations to trends within the searched subject area, keep them in Appendix B, and say why the inference is weaker.
 
 **Section 1 — Where [Company] is innovating**
 
-Identify 2–5 meaningful clusters of patents that represent distinct areas of active investment. For each cluster:
-- Give it a short descriptive heading
-- Explain the underlying technical challenge the patents address
-- Describe the technical approach(es) taken, citing specific patent numbers and inventor names
-- If multiple patents in the cluster span several years, note the progression — how the approach evolved over time
-- Explain why this area is strategically interesting or distinctive
+Identify the meaningful clusters of inventions (typically 3–6). For each cluster:
+- Give it a short heading that names what the inventions do (e.g., "Lidar as a data link between vehicles and infrastructure").
+- State the technical problem in one or two sentences.
+- Describe each family's approach, citing patent numbers and inventors' last names. Use one bullet per family, or per patent where the patents in a family claim different things.
+- If the family spans several years, note how the approach changed, in terms of the technology, not claim word counts or filing mechanics.
 
-Do not just restate the categories from Step 6. Look for narrative threads that connect patents across categories: a problem that multiple teams are attacking from different angles, a progression from early exploratory work to mature production-ready solutions, or a set of patents that together constitute a complete sub-system. Order clusters so the evolution of the company's focus is visible (e.g., current priorities first, abandoned areas last).
+Do not just restate the categories from Step 6. Order clusters by size or significance, largest first.
 
 **Section 2 — Where [Company] is not innovating**
 
-Identify 3–5 notable gaps — subject areas adjacent to the portfolio where the company has zero or near-zero patents. For each gap:
-- Name the area (e.g., "5G/Cellular connectivity", "WiFi mesh networking", "Satellite uplink")
-- State clearly that there are no issued patents or published applications in this area (unpublished filings may still exist)
-- Offer a plausible explanation: is this a commodity input purchased from a supplier? A standards-body-defined protocol with nothing proprietary to invent? A strategic choice to rely on infrastructure rather than own it? An area the company has simply deprioritized?
+Identify 3–5 notable gaps: subject areas adjacent to the portfolio with zero or near-zero filings. Open with one sentence saying that a missing area may mean the work is kept as a trade secret, bought from suppliers, or defined by industry standards, not that the company doesn't work on it. For each gap:
+- Name the area (e.g., "Standards-based V2X", "Satellite connectivity").
+- State what the record shows (no issued patents or published applications; unpublished filings may still exist), and what the closest existing filings cover, if any.
+- Offer possible explanations only where there's a concrete basis, phrased as possibilities.
 
-This section requires inference and judgment. Gaps in a patent portfolio are as informative as what's present — they reveal which problems the company treats as solved-by-others and where their differentiation strategy does not extend.
+**Section 3 — Competitive comparison** (only if competitors were given)
 
-**Section 3 — Portfolio strength (experimental)**
-
-Heading: `## Portfolio strength (experimental)`. Open the section with this note, in italics: *This section is experimental. It rates issued patents only, from a reading of their claims; the method is still being refined, and the results are not a legal opinion on validity or infringement.*
-
-Issued patents only. Published applications are excluded because their claims are likely to change during examination, so conclusions about them would be premature; state how many were excluded.
-
-Assess claim strength patent by patent, then roll up. Breadth here means how much a competitor would have to do to infringe: the fewer and more generic the required elements in the broadest independent claim, the broader the filing.
-
-Rate each filing's broadest independent claim:
-- **Broad:** a few essential elements in generic terms; hard to design around. Often under ~100 words.
-- **Moderate:** a recognizable technique with some specific limitations; a competitor could design around it with real engineering effort. Often ~100–200 words.
-- **Narrow:** many specific limitations (particular parameters, sequences, structures or "wherein" chains); easy to avoid by changing one detail. Often over ~200 words.
-
-Word counts are only a starting point. Base the rating on reading the claim, and note when the two disagree (e.g., a short claim full of unusual terms).
-
-Section contents:
-- **Summary table** (issued patents): median total claims, median independent claims, median shortest-independent-claim length, and the count rated Broad / Moderate / Narrow.
-- **Broadest patents:** 3–5 issued patents, each with a one-sentence plain-English paraphrase of the broadest independent claim (what doing it would look like) and why it's hard to avoid.
-- **By cluster and family:** which Section 1 clusters have the strongest issued claims, and whether issued continuations broaden or narrow the original family's claims. Continuations with broader claims than the parent signal a family the company is actively expanding.
-- **Caveats:** international filing depth, maintenance fees and litigation history are not yet included.
-
-For a large portfolio, give full detail for the subject-area patents and keep the summary table for all issued patents.
-
-**Section 4 — Coverage: issued patents vs. pending applications**
-
-Heading: `## Coverage: issued patents vs. pending applications`. Include:
-- A short list of the filing stages from the terminology table above, noting which are visible and how many of each were found.
-- If a 10-K/S-1 disclosure was found in Step 4, a table reconciling it against this report: category | disclosed count | found | why the difference. Include the disclosure's as-of date.
-- What the invisible portion implies: e.g., provisionals are at most 12 months old, unpublished nonprovisionals are mostly under ~18 months old, so a large invisible pipeline signals recent filing activity that the public record doesn't yet show.
-- If any provisionals are visible, a table of the most recent ones (filed, title, published follow-on?) as a hint of upcoming work.
-- If no disclosure was found, say so and state that recent filings are under-counted by construction.
-
-**Section 5 — Competitive comparison** (only if competitors were given)
-
+Focus on how the inventions differ. Filing trends and momentum go in Appendix B.
 - A table: category (rows) × company (columns), with issued / published-application counts in each cell, plus totals and first filing year.
-- The multi-company filing-activity chart.
-- 3–5 short paragraphs contrasting focus: where they overlap, which areas only one company patents, who filed first in shared areas, relative scale and momentum (recent filing rate), and what the differences suggest about each company's strategy (with the same small-vs-large-company caution as above).
-- Cite specific competitor patent numbers when making a point. Competitors get no inventor section and no appendix entries.
+- **Scale:** one or two sentences on relative size, with the caution that some companies file few patents as a matter of practice.
+- **Overlap:** for each shared category, one bullet contrasting the specific inventions, with patent numbers and filing years.
+- **Unique areas:** what only one company files on. Don't explain differences with claims about strategy unless there's a concrete basis.
+- Cite specific competitor patent numbers. Competitors get no inventor section and no Appendix A entries.
 
-**Section 6 — Key inventors and their areas of specialization**
+**Section 4 — Key inventors and their areas of specialization**
 
-For each inventor who appears on 2 or more patents in the portfolio:
-- List their name as a subheading, followed by a one-line characterization of their focus area
-- State their filing count (issued and published applications separately) and which categories/clusters they span
-- Explain what their cross-category presence (or lack of it) implies about their role — broad systems architect, narrow specialist, team lead on a single problem, etc.
-- Note any temporal patterns: are they active on the oldest patents (foundational work), the newest (current frontier), or both?
+For each inventor who appears on 2 or more filings in the portfolio (inventors on the same set of filings can share one entry):
+- Their name as a subheading, followed by a one-line description of their focus area.
+- Their filing count (issued and published applications separately), and which families and categories they span.
+- Temporal pattern: active on the oldest families, the newest, or both.
+- Don't guess at roles (e.g., "probably mechanical design", "systems architect") without a source.
 
-**LinkedIn profile lookup:** Before writing each inventor's entry, run a web search for their LinkedIn profile:
+**LinkedIn profile lookup:** before writing each inventor's entry, run a web search for their LinkedIn profile:
 
 ```
 "[Inventor Full Name]" "[Company Name]" linkedin
 ```
 
-If a LinkedIn URL is found, include it as a link in the inventor's subheading, e.g.:
+If a LinkedIn URL is found and the name and company match, include it as a link in the subheading, e.g.:
 
 ```
-### Pierre-Yves Droz — Sensor architecture and V2P ([LinkedIn](https://linkedin.com/in/...))
+### Pierre-Yves Droz — Rotary links and pedestrian radio detection ([LinkedIn](https://linkedin.com/in/...))
 ```
 
-If the profile page is accessible, extract their current title, employer, and any career history relevant to their patent focus (e.g., prior employers, academic background). Incorporate this into the narrative — 1–2 sentences on their background and how it connects to their patent work.
+If the profile or another public source gives current title, employer or relevant career history, add 1–2 sentences connecting it to their patent work. Do not fabricate profile details.
 
-If no LinkedIn profile is found, note it briefly ("No LinkedIn profile found") rather than omitting the search attempt entirely. Do not fabricate profile details.
+Report the lookup result accurately:
+- **Found:** link it.
+- **Ambiguous:** results show several people with that name (common names); say "LinkedIn match not confirmed (common name)".
+- **Not found:** only when a search that actually used the person's name came back without a match; say "No LinkedIn profile found".
+- **Lookup not completed:** if the search tool refuses, drops or rewrites the name (the results say so, or they don't mention the person at all and look generic), the lookup failed. Don't write "not found". Say once, at the top of the section, that LinkedIn lookups couldn't be completed, and omit per-inventor "not found" notes. If an earlier report on the same company exists in `data/`, reuse any profile links from it.
 
 **Summary**
 
-2–4 sentences characterizing the portfolio as a whole: what does it reveal about the company's theory of where their engineering creates proprietary value, versus what they buy from the ecosystem? For startups, close with where the company appears to be heading.
+2–4 sentences: the main groups of inventions with their rough share, the notable gaps (with the same caution about trade secrets, purchased components and standards), and, if competitors were compared, how their inventions differ. For startups, close with where the company appears to be heading. Don't claim to know where the company believes its value lies.
 
-**Appendix — Patent Reference**
+**Appendix A — Patent reference**
 
-After the summary, append a full patent listing grouped by category (same categories from Step 6), sorted chronologically within each group. For each patent:
+A full patent listing grouped by category (same categories from Step 6), sorted chronologically within each group. For each patent:
 
 ```
 [Patent number as a link to patents.google.com/patent/[number]/en] — [Title]
@@ -419,7 +393,38 @@ Claims: [total] total, [independent] independent · Breadth: [Broad/Moderate/Nar
 [Summary paragraph from Step 5]
 ```
 
-This gives the reader a scannable reference for every patent in the portfolio without leaving the document.
+**Appendix B — Portfolio details**
+
+Open with one line saying this appendix holds the mechanics behind the analysis. Subsections, in this order:
+
+*Filing activity.* Count CSV rows by year of the `filed` date, stacked by status (Issued / Published Application (Pending)). Mark the most recent ~18 months, from the run date, as incomplete: most filings from that window are not public yet, so an apparent drop-off there is an artifact, not a slowdown. Say so in a caption. The caption should also note that continuations are counted in the year they were filed, so heavy continuation activity inflates later years. If invention families were identified (same title or continuation chain), also mark new families per year (first filing in each family) as dots over the bars, and add a `New families` column to the table. Then add one or two sentences reading the trend.
+- **Markdown:** a compact table, `Year | Issued | Published (pending) | Total | New families`.
+- **HTML:** an inline SVG bar chart generated by a short script (no external libraries, so the file stays self-contained), with the incomplete window shaded and labelled. Follow the `dataviz` skill for colors, axes and labels if it's available.
+
+*Origin and filing pattern.* Home-grown vs. acquired (from assignment records), any notable acquired or unrelated filings excluded, maintenance-fee lapses, and the strategic-direction inferences above, each stated as an inference with its basis.
+
+*Portfolio strength (experimental).* Open with this note, in italics: *This section is experimental. It rates issued patents only, from a reading of their claims; the method is still being refined, and the results are not a legal opinion on validity or infringement.*
+
+Issued patents only. Published applications are excluded because their claims are likely to change during examination; state how many were excluded. Breadth means how much a competitor would have to do to infringe: the fewer and more generic the required elements in the broadest independent claim, the broader the filing. Rate each filing's broadest independent claim:
+- **Broad:** a few essential elements in generic terms; hard to design around. Often under ~100 words.
+- **Moderate:** a recognizable technique with some specific limitations; a competitor could design around it with real engineering effort. Often ~100–200 words.
+- **Narrow:** many specific limitations (particular parameters, sequences, structures or "wherein" chains); easy to avoid by changing one detail. Often over ~200 words.
+
+Word counts are only a starting point. Base the rating on reading the claim, and note when the two disagree. Contents:
+- **Summary table** (issued patents): median total claims, median independent claims, median shortest-independent-claim length, and the count rated Broad / Moderate / Narrow.
+- **Broadest patents:** 3–5 issued patents, each with a one-sentence plain-English paraphrase of the broadest independent claim and why it's hard to avoid.
+- **By cluster and family:** which Section 1 clusters have the strongest issued claims, and whether issued continuations broaden or narrow the original family's claims (a table of shortest-claim length per family member works well).
+- **Caveats:** international filing depth, maintenance fees and litigation history are not yet included.
+
+For a large portfolio, give full detail for the subject-area patents and keep the summary table for all issued patents.
+
+*Coverage: issued patents vs. pending applications.*
+- The filing stages from the terminology table above, noting which are visible and how many of each were found (per company if competitors were compared).
+- If a 10-K/S-1 disclosure was found in Step 4, a table reconciling it against this report: category | disclosed count | found | why the difference. Include the disclosure's as-of date. If none was found, say so and state that recent filings are under-counted by construction.
+- What the invisible portion implies: provisionals are at most 12 months old and unpublished nonprovisionals mostly under ~18 months old, so a large invisible pipeline signals recent filing activity.
+- If any provisionals are visible, a table of the most recent ones (filed, title, published follow-on?) as a hint of upcoming work.
+
+*Competitor filing trends* (only if competitors were given). A chart with one line per company (total in-scope filings per year) on shared axes, with the same incomplete-window shading, plus a short paragraph on relative momentum (recent filing rate), with the same small-vs-large-company caution.
 
 **Output format**
 
@@ -462,6 +467,8 @@ Render all Markdown formatting as equivalent HTML elements (`#` → `<h1>`, `**t
 Inline the file contents so the report stays self-contained, and don't modify the asset files. The reader can then highlight passages and leave comments, which save to a sidecar `{basename}.annotations.json` next to the HTML.
 
 **Responding to comments (later, when asked):** read the sidecar. For each annotation whose latest turn is the user's, answer it properly and append `{"id":"r-<unique>","author":"claude","text":"...","createdAt":"<ISO timestamp>"}` to its `replies`. Never edit or delete the user's entries, and respect the `deleted` list. Write the JSON back to the sidecar and into the HTML's `annotations-data` block. If a comment shows the report is wrong, fix both the HTML and the Markdown report and say so in the reply.
+
+Then add a **Discussion** section at the end of the report (both HTML and Markdown), so the exchange stays visible even when revised passages no longer match their highlights. For each annotation with a note or replies, in document order: the highlighted passage as a short quote, marked *(revised)* if it no longer appears in the text, then each turn as **You** (date) / **Claude** (date). In the HTML, use a `<section id="discussion-appendix">` placed after the report content and before the annotation `<style>`/`<script>` blocks. Wrap the section in `<!-- discussion:start -->` / `<!-- discussion:end -->` markers in both files and replace it wholesale on each round. Remove the Discussion section, and empty the embedded `annotations-data` store, before a report is published as an example.
 
 ---
 
