@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waymo LLC — Wireless Communications Patent Portfolio</title>
+  <style>
+    body { max-width: 860px; margin: 40px auto; padding: 0 24px; font-family: Georgia, serif; font-size: 17px; line-height: 1.7; color: #1a1a1a; }
+    h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+    h2 { font-size: 1.3em; margin-top: 2em; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
+    h3 { font-size: 1.05em; margin-top: 1.5em; color: #333; }
+    blockquote { margin: 0; padding: 0.2em 1em; border-left: 3px solid #ccc; color: #555; font-style: italic; }
+    strong { color: #000; }
+    a { color: #1a56db; }
+    table { border-collapse: collapse; font-size: 0.85em; margin: 1em 0; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+    th { background: #f6f6f6; }
+    
+.chart text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink-2, #555); font-size: 12px; }
+.chart .axis { stroke: var(--rule, #ccc); }
+.chart .grid { stroke: var(--rule-soft, #eee); }
+.chart .s1 { fill: #2a6fdb; } .chart .s2 { fill: #9cc0f5; }
+.chart .l1 { stroke: #2a6fdb; fill: none; stroke-width: 2.5; } .chart .l2 { stroke: #d9822b; fill: none; stroke-width: 2.5; }
+.chart .d1 { fill: #2a6fdb; } .chart .d2 { fill: #d9822b; }
+.chart .fam { fill: #1a1a1a; }
+.chart .shade { fill: #f1f1f1; }
+.chart .label { font-weight: 600; fill: var(--ink-1, #222); }
+@media (prefers-color-scheme: dark) { .chart .shade { fill: #2a2a2a; } .chart .fam { fill: #eee; } }
+
+  </style>
+</head>
+<body>
+<h1>Waymo LLC — Wireless Communications Patent Portfolio</h1>
+<blockquote>
+<p>Analysis based on 29 issued U.S. patents and 5 published, pending U.S. applications, filed 2015–2025, as visible in USPTO records on December 2, 2026. Not included: unpublished applications, provisionals, and foreign filings. Compared against Tesla, Inc. (5 issued patents, 0 pending applications in the same scope). Scope: vehicular wireless communication; radar and lidar sensing antennas, wireless power, and wired in-vehicle networks are excluded.</p>
+</blockquote>
+<p>About half of Waymo's in-scope filings (15 of 34) cover data links between a rotating sensor, such as a spinning lidar or radar, and the vehicle body. The rest fall into five smaller groups:</p>
+<ul>
+<li><strong>Lidar-based communication:</strong> using lidar light to carry data between vehicles and roadside infrastructure (4 filings).</li>
+<li><strong>Pedestrian detection by radio:</strong> using short-range radio to detect pedestrians' phones (3 filings).</li>
+<li><strong>Vehicle connectivity hardware:</strong> a roof-mounted telematics unit with cellular, Wi-Fi and Bluetooth radios, plus an earlier roof antenna (5 filings).</li>
+<li><strong>Charging and depot links:</strong> a radio link at the charging port, and asset tracking in depots (3 filings).</li>
+<li><strong>Other:</strong> a millimeter-wave antenna (3 filings) and radio-interference mapping (1 filing).</li>
+</ul>
+<h2>Where Waymo is innovating</h2>
+<h3>Data links between rotating sensors and the vehicle body</h3>
+<p>Waymo's roof-mounted lidar and some of its radars rotate continuously, so all the data they capture has to cross a rotating joint to reach the vehicle's computers. The conventional part for this, a slip ring, wears out and limits bandwidth. Waymo has five families of contactless alternatives:</p>
+<ul>
+<li><strong>Switched radio probes (2016–2018):</strong> a probe on the rotating platform and a ring of probes on the base, with the receiving probe chosen by rotation angle (US9628170, US10033456, US10862579; Rosenband, Droz, Wang, Bruhis, Brown and Lenius).</li>
+<li><strong>Optical ring beam (2016–2019):</strong> light sources on the rotating platform project a continuous ring of light onto the base, so a fixed photodetector stays inside the beam at every angle (US10291319, US10511384, US10870391; Karplus and Rogers).</li>
+<li><strong>Millimeter-wave waveguide through the bearing (2017–2023):</strong> a waveguide through the center of the rotary bearing carries two channels in separate waveguide modes (US10522887, US11152675, US11688917, US12416719; Li, Izadian, Droz, Wang, Lenius, Karplus and Purvis). The two most recent patents claim the same design for a rotating radar (US11688917) and a rotating lidar (US12416719).</li>
+<li><strong>Dielectric waveguide cable (2019–2021):</strong> a flexible plastic waveguide, instead of coaxial cable, carries millimeter-wave signals to the rotary joint along its axis (US10742315, US10965367, US11804896; Li, Wang and Sleator).</li>
+<li><strong>OFDM over an inductive gap (2020–2024):</strong> the sensor's data is sent as an error-corrected, multi-carrier radio signal across inductively coupled loops on circuit boards, next to a separate wireless power link (US12216231, US20250130317A1; Qin and Karplus).</li>
+</ul>
+<p>Over time the designs move from switching between simple radio probes (2016), to two-channel millimeter-wave links (2017), to the kind of modulation used in cellular networks applied to a gap of a few millimeters (2020).</p>
+<h3>Lidar as a data link between vehicles and infrastructure</h3>
+<p>This family uses the lidar itself as a communication channel, with no separate radio (US11153010, US11616573, US12283988 and pending US20250219730A1; Pandit, Shand and Morse). One lidar modulates data onto its laser light, and a receiving lidar or roadside detector decodes it. The patents cover three uses:</p>
+<ul>
+<li><strong>Vehicle to vehicle:</strong> one vehicle shares objects it has detected with another, which adds them to its 3D view of the surroundings (US11153010).</li>
+<li><strong>Vehicle to infrastructure:</strong> a vehicle's lidar sends data to a roadside detector, which acts on it, for example to handle a ride hail (US11616573).</li>
+<li><strong>Infrastructure to vehicle:</strong> a roadside transmitter sends data to a vehicle's lidar (US12283988).</li>
+</ul>
+<p>Waymo filed a further application in this family in 2025.</p>
+<h3>Detecting pedestrians from their phones' radio signals</h3>
+<p>This family uses short-range radio as a sensor rather than as a data link (US10377374, US10967856, US12122364; Droz). The vehicle broadcasts Bluetooth or Wi-Fi device-discovery signals, and responses from nearby phones indicate a likely pedestrian:</p>
+<ul>
+<li><strong>US10377374:</strong> uses the radio responses as a check when the cameras can't confidently identify an object.</li>
+<li><strong>US10967856:</strong> drops the camera condition and claims controlling the vehicle based on the radio detection alone.</li>
+<li><strong>US12122364:</strong> adds a request for the phone's motion data, to tell a person walking from a phone sitting in a parked car.</li>
+</ul>
+<h3>Vehicle connectivity hardware</h3>
+<p>Four patents cover a modular telematics unit, a roof-mounted housing holding the vehicle's radios and antennas (Statezni, Patil and Wang). Multi-carrier cellular, passenger Wi-Fi and Bluetooth phone detection are all common in vehicles; each patent claims a specific way of building or using them:</p>
+<ul>
+<li><strong>US11395370:</strong> puts two cellular radios on different networks, a passenger Wi-Fi radio and other radios, with all their antennas, on a single circuit board in one vehicle-mountable housing.</li>
+<li><strong>US11849508:</strong> places the two cellular transmit antennas at right angles to each other inside the unit, to reduce interference between them.</li>
+<li><strong>US11349187:</strong> uses heat sinks inside the housing to block each Bluetooth antenna on one side, turning omnidirectional antennas into directional ones.</li>
+<li><strong>US11848487:</strong> estimates where a phone is relative to the vehicle by comparing its signal strength at two Bluetooth radios.</li>
+</ul>
+<p>The only earlier connectivity filing is a 2015 design for mounting LTE antennas on a carbon-fiber roof, which blocks radio signals (US9666937).</p>
+<h3>Charging and depot links</h3>
+<p>Three filings address operating vehicles at charging sites and depots:</p>
+<ul>
+<li><strong>Charger data link:</strong> an antenna at the vehicle's charging port forms a short-range, point-to-point radio link with a receiver on the charging plug, so data can be transferred while the vehicle charges (US12403790 and pending US20260070457A1; Statezni and Patil).</li>
+<li><strong>Depot asset tracking:</strong> fixed radio beacons let a reader work out its own position from their signal strengths, and then locate tagged assets nearby (US12657412; Andre and Nachbar).</li>
+</ul>
+<h3>Other: interference mapping and a millimeter-wave antenna</h3>
+<ul>
+<li><strong>Interference mapping:</strong> vehicles and fixed sites report the radio interference they measure, with locations. A central system maps it and sends the map to vehicles heading into affected areas (pending US20250166506A1; Fina, Perich and Ho).</li>
+<li><strong>Millimeter-wave antenna:</strong> a single circuit-board antenna element with four feeds that supports two circular polarizations, described for millimeter-wave communications or radar (US11967764, US12355157 and pending US20250309561A1; Lim and Weinstein).</li>
+</ul>
+<h2>Where Waymo is not innovating</h2>
+<p>The public record shows no issued patents or published applications in the areas below. Unpublished filings may still exist, and a missing area can mean the work is kept as a trade secret, bought from suppliers, or defined by industry standards, not that Waymo doesn't work on it.</p>
+<ul>
+<li><strong>Standards-based V2X (DSRC or C-V2X):</strong> no filings on vehicle-to-vehicle or vehicle-to-infrastructure radio protocols. The only vehicle-to-vehicle and vehicle-to-infrastructure communication in the portfolio is the lidar-based family above.</li>
+<li><strong>Cellular modems and network protocols:</strong> the telematics patents cover how radios and antennas are packaged and laid out, not modem design, handover, quality of service or 5G network features. Modems typically come from module suppliers, and network behavior is set by carriers and standards bodies.</li>
+<li><strong>Over-the-air software and map delivery:</strong> no filings on how software, maps or models reach the fleet. This could be treated as internal software infrastructure or kept as a trade secret.</li>
+<li><strong>Remote assistance links:</strong> Waymo has remote-assistance patents, but none that this search found covers the wireless link itself, such as its latency or reliability. They concern the operator's interface instead, which is outside this report's scope.</li>
+<li><strong>Satellite connectivity:</strong> no filings.</li>
+</ul>
+<h2>Competitive comparison: Tesla</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Waymo (issued / pending)</th>
+<th>Tesla (issued / pending)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotary Sensor Data Links</td>
+<td>14 / 1 (first 2016)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lidar-Based V2V &amp; V2I Communication</td>
+<td>3 / 1 (first 2019)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Optical Wireless Communication</td>
+<td>6 / 1 (first 2016)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pedestrian Detection by Radio</td>
+<td>3 / 0 (first 2016)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cellular &amp; Bluetooth Connectivity</td>
+<td>5 / 0 (first 2015)</td>
+<td>1 / 0 (first 2007)</td>
+</tr>
+<tr>
+<td>Vehicle Antenna Design</td>
+<td>3 / 1 (first 2015)</td>
+<td>1 / 0 (first 2023)</td>
+</tr>
+<tr>
+<td>Depot &amp; Charging Infrastructure Links</td>
+<td>2 / 1 (first 2021)</td>
+<td>2 / 0 (first 2012)</td>
+</tr>
+<tr>
+<td>Spectrum &amp; Interference Management</td>
+<td>0 / 1 (first 2023)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Vehicle Data Offload Management</td>
+<td>—</td>
+<td>1 / 0 (first 2022)</td>
+</tr>
+<tr>
+<td><strong>Filings (each counted once)</strong></td>
+<td><strong>29 / 5</strong> (first 2015)</td>
+<td><strong>5 / 0</strong> (first 2007)</td>
+</tr>
+</tbody>
+</table>
+<p>Cells count a filing once per category it's assigned to, so category rows sum to more than the totals.</p>
+<p><strong>Scale.</strong> In vehicular wireless communication, Waymo has about seven times as many visible filings as Tesla (34 against 5). Tesla files relatively few patents overall, so the gap may say more about filing practice than about engineering work. Filing trends are in Appendix B.</p>
+<p><strong>Overlap.</strong> The two companies overlap in three categories, with different inventions:</p>
+<ul>
+<li><strong>Antennas:</strong> Tesla's multi-band antenna embedded under exterior glass, with a built-in heater to melt snow (US12444833, 2023), against Waymo's roof antenna mounting (US9666937, 2015) and millimeter-wave antenna family.</li>
+<li><strong>Charging links:</strong> Tesla's charging connector sends a short-range wireless signal that unlatches the charge-port door (US8539990, US8627860, 2012). Waymo's charger patent is a data link (2021).</li>
+<li><strong>Connectivity:</strong> Tesla's 2007 interface connects an electric vehicle to a network to monitor and control its battery (US7698078; Kelty, Tarpenning and Kohn). Waymo's 2020 telematics unit packages multiple cellular, Wi-Fi and Bluetooth radios.</li>
+</ul>
+<p><strong>Unique areas.</strong> Only Waymo has filings on rotating-sensor data links, lidar-based communication, pedestrian detection by radio and interference mapping. Only Tesla has a filing on managing how logs and sensor data are collected from vehicles over multiple network connections (US12756709, 2022).</p>
+<h2>Key inventors and their areas of specialization</h2>
+<p>LinkedIn lookups weren't completed in this run: the web search tool would not reliably search by name. The three profile links below come from the previous Waymo report; other inventors weren't looked up, which doesn't mean they have no profile.</p>
+<h3>Pierre-Yves Droz — Rotary links and pedestrian radio detection (<a href="https://www.linkedin.com/in/pierre-yves-droz-5b06062/">LinkedIn</a>)</h3>
+<p>10 issued patents, 0 pending applications, across Rotary Sensor Data Links and Pedestrian Detection by Radio. He is the sole inventor of the pedestrian-radio family (2016–2021), and co-inventor on the multi-probe and bearing-waveguide rotary families. He appears on both the earliest families and continuations filed through 2021–2023. Public sources identify a Pierre-Yves Droz as a co-founder of 510 Systems, acquired by Google in 2011, which places him among the earliest members of the self-driving hardware team.</p>
+<h3>Min Wang — Millimeter-wave rotary links</h3>
+<p>10 issued patents, 0 pending, all in Rotary Sensor Data Links across three families (multi-probe, bearing waveguide, dielectric waveguide cable), filed 2016–2023.</p>
+<h3>Paul Karplus — Optical and inductive rotary links</h3>
+<p>7 issued patents and 1 pending application across Rotary Sensor Data Links and Optical Wireless Communication: the optical ring-beam family, the bearing-waveguide continuations and the OFDM inductive link (2016–2024). A public org-chart profile describes him as a Waymo hardware engineer working on self-driving electronics since 2013, previously at Mission Motors and Tesla.</p>
+<h3>Zhe Li — Waveguide rotary joints</h3>
+<p>7 issued patents, 0 pending, in Rotary Sensor Data Links: the bearing-waveguide and dielectric-waveguide-cable families (2017–2023). First-named inventor on both families.</p>
+<h3>Samuel Lenius — Rotary link mechanics</h3>
+<p>6 issued patents, 0 pending (listed as both Samuel Lenius and Samuel William Lenius), in Rotary Sensor Data Links across the multi-probe and bearing-waveguide families (2016–2023).</p>
+<h3>Dieter Statezni and Sangram Patil — Telematics and depot connectivity (Patil: <a href="https://www.linkedin.com/in/sangram-patil-277a5522/">LinkedIn</a>)</h3>
+<p>Each has 5 issued patents and 1 pending application, across Cellular &amp; Bluetooth Connectivity and Depot &amp; Charging Infrastructure Links: the modular telematics unit (cellular and Bluetooth) and the antenna-on-charger family (2020–2025). They are named on Waymo's most recent in-scope application (2025). Sangram Patil has held hardware roles at Waymo, Apple and Tesla.</p>
+<h3>Jamal Izadian — Bearing-waveguide rotary joint</h3>
+<p>4 issued patents, 0 pending, all in the bearing-waveguide family (2017–2023).</p>
+<h3>Sharon Wang — Telematics unit</h3>
+<p>4 issued patents, 0 pending, in Cellular &amp; Bluetooth Connectivity: both telematics families (2020–2022).</p>
+<h3>Salil Shree Pandit, Mark Alexander Shand and Reed Gerard Alexander Morse — Lidar-based communication</h3>
+<p>Each has 3 issued patents and 1 pending application, all in the lidar-communication family (2019–2025), in Lidar-Based V2V &amp; V2I Communication. A University of Arizona feature (2022) describes Mark Shand as a Waymo lidar software engineer and Wyant College of Optical Sciences alumnus.</p>
+<h3>Daniel L. Rosenband, Etai Bruhis and Adam Brown — Multi-probe rotary link (Rosenband: <a href="https://www.linkedin.com/in/daniel-rosenband-4296266/">LinkedIn</a>)</h3>
+<p>Each has 3 issued patents, 0 pending, all in the multi-probe rotary-link family (2016–2018). Rosenband, the lead inventor, joined Waymo in 2013 and leads compute systems and silicon; he previously founded Sandburst, a networking-silicon startup acquired by Broadcom.</p>
+<h3>Jeffrey Rogers — Optical rotary link</h3>
+<p>3 issued patents, 0 pending, all in the optical ring-beam family (2016–2019), with Paul Karplus.</p>
+<h3>Michael Sleator — Dielectric waveguide cable</h3>
+<p>3 issued patents, 0 pending, all in the dielectric-waveguide-cable family (2019–2021).</p>
+<h3>Kyla Purvis — Bearing-waveguide continuations</h3>
+<p>3 issued patents, 0 pending, on the later bearing-waveguide continuations (2019–2023).</p>
+<h3>Edwin Lim and Marvin Weinstein — Millimeter-wave antenna</h3>
+<p>Each has 2 issued patents and 1 pending application, all in the dual-circular-polarization antenna family (2021–2025).</p>
+<h3>Youming Qin — OFDM rotary link</h3>
+<p>1 issued patent and 1 pending application, in the OFDM rotary-link family (2020–2024), with Paul Karplus.</p>
+<h2>Summary</h2>
+<p>About half of Waymo's public wireless-communications filings cover data links between its rotating sensors and the vehicle body. The rest cover lidar-based vehicle-to-vehicle and vehicle-to-infrastructure communication, radio detection of pedestrians' phones, telematics hardware, and links at chargers and depots. The public record shows no filings on cellular modems or network protocols, standards-based V2X, or over-the-air software delivery. That may reflect purchased components, industry standards or trade secrets rather than a lack of work. Tesla's in-scope portfolio is much smaller and covers different inventions: a glass-embedded antenna, a wirelessly triggered charge-port door, an early battery-monitoring connection, and management of data collection from its vehicles.</p>
+<h2>Appendix A: Patent reference</h2>
+<h3>Rotary Sensor Data Links</h3>
+<p><strong><a href="https://patents.google.com/patent/US9628170/en">US9628170</a> — Devices and Methods for a Rotary Joint with Multiple Wireless Links</strong><br />
+Issued 2017 · Daniel L. Rosenband, Pierre-Yves Droz, Min Wang, Etai Bruhis, Adam Brown, Samuel William Lenius<br />
+Claims: 20 total, 3 independent · Breadth: Broad  </p>
+<p>A spinning sensor head needs a data link to the fixed base of the vehicle that does not rely on slip rings, which wear out. This patent places one wireless probe on the rotating platform and a ring of probes on the stationary one, and switches to whichever stationary probe is best aligned as the head turns. Picking the receiver by rotation angle keeps a short, strong link at every orientation.</p>
+<p><strong><a href="https://patents.google.com/patent/US10291319/en">US10291319</a> — Devices and Methods for Optical Communication in a Rotary Platform</strong><br />
+Issued 2019 · Paul Karplus, Jeffrey Rogers · Also: Optical Wireless Communication<br />
+Claims: 19 total, 3 independent · Breadth: Narrow  </p>
+<p>Moving data off a rotating lidar head with light instead of radio. Light sources around the rotating platform form a ring-shaped beam on the stationary platform, so a fixed photodetector always sits inside the beam as the head spins. This gives a contactless optical data link immune to the alignment problems of a single beam.</p>
+<p><strong><a href="https://patents.google.com/patent/US10033456/en">US10033456</a> — Devices and Methods for a Rotary Joint with Multiple Wireless Links</strong><br />
+Issued 2018 · Daniel L. Rosenband, Pierre-Yves Droz, Min Wang, Etai Bruhis, Adam Brown, Samuel William Lenius<br />
+Claims: 20 total, 3 independent · Breadth: Broad  </p>
+<p>Continuation of the multi-probe rotary link family, covering the device itself. A signal conditioner selects, based on the rotating platform's current orientation, which of several stationary probes communicates wirelessly with the rotating probe. Its 73-word claim is the shortest in the portfolio.</p>
+<p><strong><a href="https://patents.google.com/patent/US10522887/en">US10522887</a> — A Communication System for a Vehicle Comprising a Dual Channel Rotary Joint Coupled to a Plurality of Interface Waveguides for Coupling Electromagnetic Signals Between Plural Communication Chips</strong><br />
+Issued (lapsed, maintenance fee unpaid) 2019 · Zhe Li, Jamal Izadian, Pierre-yves Droz, Min Wang<br />
+Claims: 18 total, 3 independent · Breadth: Narrow  </p>
+<p>A rotating sensor needs a high-bandwidth, two-channel link to the vehicle. Millimeter-wave chips on each side couple signals through waveguides and a septum into a rotary joint, carrying two channels in separate waveguide modes. The original, highly detailed claim (406 words) lapsed for non-payment of maintenance fees; later continuations broadened it.</p>
+<p><strong><a href="https://patents.google.com/patent/US10862579/en">US10862579</a> — Devices and Methods for a Rotary Joint with Multiple Wireless Links</strong><br />
+Issued 2020 · Daniel L. Rosenband, Pierre-Yves Droz, Min Wang, Etai Bruhis, Adam Brown, Samuel William Lenius<br />
+Claims: 19 total, 3 independent · Breadth: Moderate  </p>
+<p>A later continuation of the multi-probe rotary link family. It adds a sensor that reads a marked detection region on the opposite platform to determine the current rotation angle, which then drives the choice of receiving probe. The added sensing details make it narrower than its parents.</p>
+<p><strong><a href="https://patents.google.com/patent/US10511384/en">US10511384</a> — Devices and Methods for Optical Communication in a Rotary Platform</strong><br />
+Issued (lapsed, maintenance fee unpaid) 2019 · Paul Karplus, Jeffrey Rogers · Also: Optical Wireless Communication<br />
+Claims: 18 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the ring-beam optical rotary link, claimed as a method. Sensor data on the rotating platform modulates the light sources, and the stationary detector inside the ring-shaped beam recovers it. Lapsed for non-payment of maintenance fees.</p>
+<p><strong><a href="https://patents.google.com/patent/US10742315/en">US10742315</a> — Automotive Communication System with Dielectric Waveguide Cable and Wireless Contactless Rotary Joint</strong><br />
+Issued (lapsed, maintenance fee unpaid) 2020 · Zhe Li, Min Wang, Michael Sleator<br />
+Claims: 20 total, 3 independent · Breadth: Moderate  </p>
+<p>Connecting a rotary joint to a radio a short distance away without lossy coaxial cable. A flexible dielectric waveguide cable runs from an antenna to the rotary joint, aligned with the axis of rotation, so millimeter-wave signals pass across the joint in both directions. Lapsed for non-payment of maintenance fees.</p>
+<p><strong><a href="https://patents.google.com/patent/US11152675/en">US11152675</a> — Communication System for LIDAR Sensors Used in a Vehicle Comprising a Rotary Joint With a Bearing Waveguide for Coupling Signals With Communication Chips</strong><br />
+Issued 2021 · Zhe Li, Jamal Izadian, Pierre-yves Droz, Min Wang, Samuel Lenius, Paul Karplus, Kyla Purvis<br />
+Claims: 20 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the dual-channel waveguide rotary joint. Signals pass through a waveguide placed in the center of the rotary joint's bearing, linking antennas on the rotating and fixed communication units. Running the waveguide through the bearing keeps the link compact and on-axis.</p>
+<p><strong><a href="https://patents.google.com/patent/US10870391/en">US10870391</a> — Devices and Methods for Optical Communication in a Rotary Platform</strong><br />
+Issued (lapsed, maintenance fee unpaid) 2020 · Paul Karplus, Jeffrey Rogers · Also: Optical Wireless Communication<br />
+Claims: 19 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the ring-beam optical rotary link covering the reverse direction. Instructions modulated onto the light ring travel from one platform to control a device on the other, giving a contactless command channel across the rotary joint. Lapsed for non-payment of maintenance fees.</p>
+<p><strong><a href="https://patents.google.com/patent/US10965367/en">US10965367</a> — Automotive Communication System with Dielectric Waveguide Cable and Wireless Contactless Rotary Joint</strong><br />
+Issued (lapsed, maintenance fee unpaid) 2021 · Zhe Li, Min Wang, Michael Sleator<br />
+Claims: 20 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the dielectric waveguide cable rotary link, claimed as a system. Two communication units talk across a rotary joint through a dielectric waveguide cable whose end is aligned with the axis of rotation. Lapsed for non-payment of maintenance fees.</p>
+<p><strong><a href="https://patents.google.com/patent/US12216231/en">US12216231</a> — Systems and Methods for Data Communication via a Rotary Link</strong><br />
+Issued 2025 · Youming Qin, Paul Karplus<br />
+Claims: 18 total, 3 independent · Breadth: Narrow  </p>
+<p>Sending a lidar's high-rate data and power across the gap of a spinning sensor at once. Inductively coupled loops on circuit boards carry the data as an error-corrected, multi-carrier (OFDM) radio signal, alongside a separate wireless power transformer. It applies cellular-style modulation to a link only millimeters long.</p>
+<p><strong><a href="https://patents.google.com/patent/US11804896/en">US11804896</a> — Automotive Communication System with Dielectric Waveguide Cable and Wireless Contactless Rotary Joint</strong><br />
+Issued 2023 · Zhe Li, Min Wang, Michael Sleator<br />
+Claims: 20 total, 3 independent · Breadth: Broad  </p>
+<p>A further continuation of the dielectric waveguide cable rotary link. Its method claim needs only an antenna sending signals across a rotary joint into a dielectric waveguide cable whose end is aligned with the rotation axis. Broader than both earlier family members, and still in force.</p>
+<p><strong><a href="https://patents.google.com/patent/US11688917/en">US11688917</a> — Radar System for Use in a Vehicle Comprising a Rotary Joint Where a Non-Rotational Unit is Fixed to the Vehicle and a Rotational Unit Includes Antennas Configured for Use With Radar Signals</strong><br />
+Issued 2023 · Zhe Li, Jamal Izadian, Pierre-yves Droz, Min Wang, Samuel Lenius, Paul Karplus, Kyla Purvis<br />
+Claims: 18 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the bearing-waveguide rotary joint aimed at radar. The same through-bearing waveguide connects a fixed unit to a rotating unit whose antennas transmit the signals as radar. It extends the communication design to feeding a spinning radar.</p>
+<p><strong><a href="https://patents.google.com/patent/US12416719/en">US12416719</a> — Waveguide Apparatus with High Speed Dual Channel Wireless Contactless Rotary Joint</strong><br />
+Issued 2025 · Zhe Li, Jamal Izadian, Pierre-yves Droz, Min Wang, Samuel Lenius, Paul Karplus, Kyla Purvis<br />
+Claims: 20 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the bearing-waveguide rotary joint aimed at lidar. The waveguide through the bearing carries lidar data from a spinning lidar sensor to the fixed unit on the vehicle. Together with its radar sibling, it shows the family being split by sensor type.</p>
+<p><strong><a href="https://patents.google.com/patent/US20250130317A1/en">US20250130317A1</a> — Systems and Methods for Data Communication via a Rotary Link</strong><br />
+Published Application (Pending) 2025 · Youming Qin, Paul Karplus  </p>
+<p>Pending continuation of the OFDM rotary data link. A rotating sensor portion encodes its data with error correction and transmits it as a multi-carrier radio signal across the gap to the stationary portion. Pending, so its final claims may still change.</p>
+<h3>Lidar-Based V2V &amp; V2I Communication</h3>
+<p><strong><a href="https://patents.google.com/patent/US11153010/en">US11153010</a> — LIDAR BASED COMMUNICATION</strong><br />
+Issued 2021 · Salil Shree Pandit, Mark Alexander Shand, Reed Gerard Alexander Morse · Also: Optical Wireless Communication<br />
+Claims: 18 total, 3 independent · Breadth: Narrow  </p>
+<p>Vehicles and roadside units could share what they see without a radio link. One lidar modulates data onto its laser light, and a second vehicle's lidar receives and demodulates it, then updates its 3D map of the surroundings with the shared object data. It turns lidar sensors into an optical vehicle-to-vehicle data channel.</p>
+<p><strong><a href="https://patents.google.com/patent/US11616573/en">US11616573</a> — LIDAR BASED COMMUNICATION</strong><br />
+Issued 2023 · Salil Shree Pandit, Mark Alexander Shand, Reed Gerard Alexander Morse · Also: Optical Wireless Communication<br />
+Claims: 20 total, 3 independent · Breadth: Broad  </p>
+<p>Continuation of the lidar communication family, aimed at infrastructure. A vehicle's lidar emits a modulated optical signal that a roadside detector receives, and the system acts on the data, for example to handle vehicle hailing. Broader than its parent, with few required elements.</p>
+<p><strong><a href="https://patents.google.com/patent/US12283988/en">US12283988</a> — LIDAR BASED COMMUNICATION</strong><br />
+Issued 2025 · Salil Shree Pandit, Mark Alexander Shand, Reed Gerard Alexander Morse · Also: Optical Wireless Communication<br />
+Claims: 20 total, 2 independent · Breadth: Broad  </p>
+<p>A further continuation of the lidar communication family, in the infrastructure-to-vehicle direction. An infrastructure transmitter sends a modulated optical data signal to a vehicle's lidar. At 74 words, it is one of the broadest claims in the portfolio.</p>
+<p><strong><a href="https://patents.google.com/patent/US20250219730A1/en">US20250219730A1</a> — LIDAR BASED COMMUNICATION</strong><br />
+Published Application (Pending) 2025 · Salil Shree Pandit, Mark Alexander Shand, Reed Gerard Alexander Morse · Also: Optical Wireless Communication  </p>
+<p>Pending continuation of the lidar communication family. It describes receiving data carried on modulated lidar light between vehicles and infrastructure, and updating the vehicle's view of its environment. A pending continuation keeps the family open for new claims.</p>
+<h3>Pedestrian Detection by Radio</h3>
+<p><strong><a href="https://patents.google.com/patent/US10377374/en">US10377374</a> — Detection of Pedestrian Using Radio Devices</strong><br />
+Issued 2019 · Pierre-yves Droz<br />
+Claims: 14 total, 3 independent · Breadth: Moderate  </p>
+<p>Cameras can miss or misidentify pedestrians. The vehicle broadcasts a short-range device-discovery signal on all channels, and when its optical data is uncertain, checks whether responses come from a pedestrian's phone. It turns everyday phone radios into a backup pedestrian detector.</p>
+<p><strong><a href="https://patents.google.com/patent/US10967856/en">US10967856</a> — Detection of Pedestrian Using Radio Devices</strong><br />
+Issued 2021 · Pierre-yves Droz<br />
+Claims: 20 total, 3 independent · Breadth: Broad  </p>
+<p>Continuation of the pedestrian radio detection family. It claims transmitting a discovery signal on at least two channels, deciding from the response that a pedestrian is nearby, and controlling the vehicle accordingly. Broader than the parent: it drops the camera-confidence condition.</p>
+<p><strong><a href="https://patents.google.com/patent/US12122364/en">US12122364</a> — Detection of Pedestrian Using Radio Devices</strong><br />
+Issued 2024 · Pierre-yves Droz<br />
+Claims: 17 total, 3 independent · Breadth: Moderate  </p>
+<p>A further continuation of the pedestrian radio detection family. After a nearby device answers the vehicle's discovery signal, the vehicle requests that device's motion data and uses it to confirm the device belongs to a pedestrian. Asking for motion data separates phones in parked cars from people walking.</p>
+<h3>Cellular &amp; Bluetooth Connectivity</h3>
+<p><strong><a href="https://patents.google.com/patent/US9666937/en">US9666937</a> — LTE MIMO Antenna System for Automotive Carbon Fiber Rooftops</strong><br />
+Issued 2017 · Vijay Asrani, Felix Jose Alvarez Rivera, Douglas Blake Kough · Also: Vehicle Antenna Design<br />
+Claims: 17 total, 3 independent · Breadth: Moderate  </p>
+<p>Carbon-fiber roofs block radio signals, which complicates mounting cellular antennas. This design places two metal supports on a non-metallic roof as ground planes and mounts LTE MIMO antenna pairs on them. It is Waymo's earliest in-scope filing (2015) and its only one about passenger-car cellular antennas.</p>
+<p><strong><a href="https://patents.google.com/patent/US11395370/en">US11395370</a> — Enhancing Vehicle Connectivity using a Modular Telematics Control Unit</strong><br />
+Issued 2022 · Dieter Statezni, Sangram Patil, Sharon Wang<br />
+Claims: 18 total, 3 independent · Breadth: Narrow  </p>
+<p>A robotaxi needs reliable cellular data and in-cabin Wi-Fi. A modular telematics unit combines two cellular radios on different networks, a Wi-Fi radio for passengers and other radios, all on one board in a single roof-mountable housing. Two carriers give redundancy when one network drops out.</p>
+<p><strong><a href="https://patents.google.com/patent/US11349187/en">US11349187</a> — Modular Telematics Control Unit with Directional Bluetooth Low Energy</strong><br />
+Issued 2022 · Dieter Statezni, Sangram Patil, Sharon Wang<br />
+Claims: 20 total, 3 independent · Breadth: Moderate  </p>
+<p>A vehicle needs to know where a rider's phone is relative to the car. The telematics unit holds several Bluetooth Low Energy radios with omnidirectional antennas, and a heat sink beside each antenna blocks it in one direction, making each radio directional. This reuses an existing thermal part as an RF shield.</p>
+<p><strong><a href="https://patents.google.com/patent/US11848487/en">US11848487</a> — Modular Telematics Control Unit with Directional Bluetooth Low Energy</strong><br />
+Issued 2023 · Dieter Statezni, Sangram Patil, Sharon Wang<br />
+Claims: 20 total, 3 independent · Breadth: Broad  </p>
+<p>Continuation of the directional Bluetooth telematics unit, claimed as a method. The vehicle compares the signal strength of a phone's connections to two Bluetooth radios to estimate where the phone is. A short claim (88 words) covering a widely used positioning technique.</p>
+<p><strong><a href="https://patents.google.com/patent/US11849508/en">US11849508</a> — Enhancing Vehicle Connectivity using a Modular Telematics Control Unit</strong><br />
+Issued 2023 · Dieter Statezni, Sangram Patil, Sharon Wang<br />
+Claims: 18 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the modular telematics unit. It claims the two-carrier cellular design with the two transmit antennas placed at right angles to each other to increase isolation and spatial diversity. It drops the parent's Wi-Fi and other radios from the claim and adds the antenna layout instead.</p>
+<h3>Vehicle Antenna Design</h3>
+<p><strong><a href="https://patents.google.com/patent/US11967764/en">US11967764</a> — Single Antenna with Dual Circular Polarizations and Quad Feeds for Millimeter Wave Applications</strong><br />
+Issued 2024 · Edwin Lim, Marvin Weinstein<br />
+Claims: 20 total, 3 independent · Breadth: Narrow  </p>
+<p>Millimeter-wave systems need compact antennas that handle both circular polarizations. A layered circuit-board antenna with four feeds around an opening over a through-hole radiates both left- and right-hand circular polarization from a single element. Suitable for vehicle communications or radar at millimeter-wave frequencies.</p>
+<p><strong><a href="https://patents.google.com/patent/US12355157/en">US12355157</a> — Single Antenna with Dual Circular Polarizations and Quad Feeds for Millimeter Wave Applications</strong><br />
+Issued 2025 · Edwin Lim, Marvin Weinstein<br />
+Claims: 20 total, 3 independent · Breadth: Moderate  </p>
+<p>Continuation of the dual-circular-polarization antenna, covering how to make it. The method layers metal and dielectric sheets, forms the feeds in an opening aligned with a through-hole, and surrounds it with vias. Shorter and broader than the parent's structural claim.</p>
+<p><strong><a href="https://patents.google.com/patent/US20250309561A1/en">US20250309561A1</a> — Single Antenna with Dual Circular Polarizations and Quad Feeds for Millimeter Wave Applications</strong><br />
+Published Application (Pending) 2025 · Edwin Lim, Marvin Weinstein  </p>
+<p>Pending continuation of the dual-circular-polarization antenna family. It describes the same single-element, four-feed antenna that supports two circular polarizations at millimeter-wave frequencies. Pending, so its final claims may still change.</p>
+<h3>Depot &amp; Charging Infrastructure Links</h3>
+<p><strong><a href="https://patents.google.com/patent/US12403790/en">US12403790</a> — Antenna on Charger Infrastructure</strong><br />
+Issued 2025 · Dieter Statezni, Sangram Patil<br />
+Claims: 14 total, 1 independent · Breadth: Narrow  </p>
+<p>A robotaxi parked at a charger is an opportunity to move large amounts of data. A patch antenna at or near the charging port forms a short-range, point-to-point radio link to a receiver on the charging plug, within 1.5 meters. It ties bulk data transfer to the moment the vehicle is plugged in.</p>
+<p><strong><a href="https://patents.google.com/patent/US12657412/en">US12657412</a> — WIRELESS ANCHORS FOR ASSET TRACKING</strong><br />
+Issued 2026 · David Andre, Erich Karl Nachbar<br />
+Claims: 20 total, 2 independent · Breadth: Narrow  </p>
+<p>Fleet depots need to locate tagged equipment and parts. Fixed anchor beacons broadcast their identity, a reader estimates its own position from their signal strengths and environmental readings, and then locates nearby asset tags. It applies fleet-scale radio positioning to depot logistics.</p>
+<p><strong><a href="https://patents.google.com/patent/US20260070457A1/en">US20260070457A1</a> — Antenna on Charger Infrastructure</strong><br />
+Published Application (Pending) 2026 · Dieter Statezni, Sangram Patil  </p>
+<p>Pending continuation of the antenna-on-charger family. A high-throughput transmitter next to the vehicle's charging port talks point to point with a receiver on the charging equipment. Filed in 2025, it shows Waymo still extending depot connectivity claims.</p>
+<h3>Spectrum &amp; Interference Management</h3>
+<p><strong><a href="https://patents.google.com/patent/US20250166506A1/en">US20250166506A1</a> — Universal Spectrum Utilization Exchange for Radio Frequency Interference Mitigation and Avoidance</strong><br />
+Published Application (Pending) 2025 · Michael Dane Fina, Filip Perich, Kenneth T. Ho  </p>
+<p>Radio interference degrades both radar and communications, and varies by place. Vehicles and fixed sites report the interference they measure, with locations; a central system builds a map of power and frequency and sends it to vehicles heading into those areas. It uses the fleet as a crowdsourced spectrum monitor.</p>
+<h2>Appendix B: Portfolio details</h2>
+<p>Filing activity, origin, claim strength and coverage, for readers who want the mechanics behind the analysis above.</p>
+<h3>Filing activity</h3>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Issued</th>
+<th>Published (pending)</th>
+<th>Total</th>
+<th>New families</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2025 *</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2026 *</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>* Incomplete: most filings from roughly June 2025 onward are not yet published.</p>
+<svg class="chart" viewBox="0 0 760 300" width="100%" role="img" aria-label="Waymo in-scope filings per year by status">
+<rect class="shade" x="623.3" y="30" width="116.7" height="230"/>
+<text x="629.3" y="44">Incomplete: mostly unpublished</text>
+<line class="grid" x1="40" x2="740" y1="260.0" y2="260.0"/><text x="32" y="264.0" text-anchor="end">0</text>
+<line class="grid" x1="40" x2="740" y1="202.5" y2="202.5"/><text x="32" y="206.5" text-anchor="end">2</text>
+<line class="grid" x1="40" x2="740" y1="145.0" y2="145.0"/><text x="32" y="149.0" text-anchor="end">4</text>
+<line class="grid" x1="40" x2="740" y1="87.5" y2="87.5"/><text x="32" y="91.5" text-anchor="end">6</text>
+<line class="grid" x1="40" x2="740" y1="30.0" y2="30.0"/><text x="32" y="34.0" text-anchor="end">8</text>
+<rect class="s1" x="50.5" y="231.2" width="37.3" height="28.8"><title>2015: 1 issued</title></rect>
+<circle class="fam" cx="69.2" cy="231.2" r="4"><title>2015: 1 new families</title></circle>
+<text x="69.2" y="278" text-anchor="middle">2015</text>
+<rect class="s1" x="108.8" y="173.8" width="37.3" height="86.2"><title>2016: 3 issued</title></rect>
+<circle class="fam" cx="127.5" cy="173.8" r="4"><title>2016: 3 new families</title></circle>
+<text x="127.5" y="278" text-anchor="middle">2016</text>
+<rect class="s1" x="167.2" y="202.5" width="37.3" height="57.5"><title>2017: 2 issued</title></rect>
+<circle class="fam" cx="185.8" cy="231.2" r="4"><title>2017: 1 new families</title></circle>
+<text x="185.8" y="278" text-anchor="middle">2017</text>
+<rect class="s1" x="225.5" y="231.2" width="37.3" height="28.8"><title>2018: 1 issued</title></rect>
+<text x="244.2" y="278" text-anchor="middle">2018</text>
+<rect class="s1" x="283.8" y="87.5" width="37.3" height="172.5"><title>2019: 6 issued</title></rect>
+<circle class="fam" cx="302.5" cy="202.5" r="4"><title>2019: 2 new families</title></circle>
+<text x="302.5" y="278" text-anchor="middle">2019</text>
+<rect class="s1" x="342.2" y="145.0" width="37.3" height="115.0"><title>2020: 4 issued</title></rect>
+<circle class="fam" cx="360.8" cy="173.8" r="4"><title>2020: 3 new families</title></circle>
+<text x="360.8" y="278" text-anchor="middle">2020</text>
+<rect class="s1" x="400.5" y="87.5" width="37.3" height="172.5"><title>2021: 6 issued</title></rect>
+<circle class="fam" cx="419.2" cy="202.5" r="4"><title>2021: 2 new families</title></circle>
+<text x="419.2" y="278" text-anchor="middle">2021</text>
+<rect class="s1" x="458.8" y="173.8" width="37.3" height="86.2"><title>2022: 3 issued</title></rect>
+<circle class="fam" cx="477.5" cy="231.2" r="4"><title>2022: 1 new families</title></circle>
+<text x="477.5" y="278" text-anchor="middle">2022</text>
+<rect class="s1" x="517.2" y="202.5" width="37.3" height="57.5"><title>2023: 2 issued</title></rect>
+<rect class="s2" x="517.2" y="173.8" width="37.3" height="28.8"><title>2023: 1 pending</title></rect>
+<circle class="fam" cx="535.8" cy="231.2" r="4"><title>2023: 1 new families</title></circle>
+<text x="535.8" y="278" text-anchor="middle">2023</text>
+<rect class="s1" x="575.5" y="231.2" width="37.3" height="28.8"><title>2024: 1 issued</title></rect>
+<rect class="s2" x="575.5" y="202.5" width="37.3" height="28.8"><title>2024: 1 pending</title></rect>
+<text x="594.2" y="278" text-anchor="middle">2024</text>
+<rect class="s2" x="633.8" y="173.8" width="37.3" height="86.2"><title>2025: 3 pending</title></rect>
+<text x="652.5" y="278" text-anchor="middle">2025</text>
+<text x="710.8" y="278" text-anchor="middle">2026</text>
+<line class="axis" x1="40" x2="740" y1="260.0" y2="260.0"/>
+<rect class="s1" x="48" y="8" width="12" height="12"/><text x="66" y="18">Issued</text>
+<rect class="s2" x="128" y="8" width="12" height="12"/><text x="146" y="18">Published application (pending)</text>
+<circle class="fam" cx="364" cy="14" r="4"/><text x="374" y="18">New invention families</text>
+</svg>
+
+<p><em>Filings are counted in the year they were filed, by status. Continuations are counted in their own filing year, so active continuation work inflates later years; dots mark new invention families (the first filing in each family). Most filings from the last ~18 months (about June 2025 onward) are not yet published, so the apparent drop in 2025–2026 is an artifact of the public record, not a slowdown.</em></p>
+<p>Filing peaked in 2019 and 2021 at six filings each, driven largely by continuations of the 2016–2017 rotary-link and pedestrian families. New families arrived steadily at one to three a year from 2015 to 2023; none from 2024–2025 is visible yet, which the incomplete window could easily explain.</p>
+<h3>Origin and filing pattern</h3>
+<p>The portfolio is home-grown. All 34 filings name Waymo LLC as assignee, with Waymo Holding Inc. appearing only as an intermediate owner, and the inventor teams are Waymo hardware engineers, several dating back to Google's self-driving project. One of the most prolific inventors, Pierre-Yves Droz, co-founded 510 Systems, which Google acquired in 2011. Waymo's assignment records also include three 2005–2008 RFID child-seat patents that predate the company; they look like acquired patents and are excluded as in-cabin sensing, not communication.</p>
+<p>Waymo is a large filer (about 3,400 U.S. applications across all subjects), so these filings shouldn't be read as corporate strategy. Within the subject area, the record suggests a shift (an inference): from 2016 to 2021 the new families were mostly internal sensor links, while most new families since 2020 have addressed external connectivity or fleet operations (telematics, charger links, depot asset tracking, crowdsourced interference mapping). Waymo also let five rotary-link patents lapse for non-payment of maintenance fees, including the original filings in two families, while keeping their broader continuations alive. That may reflect pruning of superseded designs; the record doesn't show the reason.</p>
+<h3>Portfolio strength (experimental)</h3>
+<p><em>This section is experimental. It rates issued patents only, from a reading of their claims; the method is still being refined, and the results are not a legal opinion on validity or infringement.</em></p>
+<p>All 29 issued patents are rated. The 5 pending applications are excluded because their claims are likely to change during examination. Five of the 29 issued patents have lapsed for non-payment of maintenance fees (US10522887, US10511384, US10742315, US10870391, US10965367) and are no longer enforceable. They're kept in the counts below because they're still part of the published record.</p>
+<table>
+<thead>
+<tr>
+<th>Measure (29 issued patents)</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Median total claims</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Median independent claims</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Median shortest independent claim</td>
+<td>144 words</td>
+</tr>
+<tr>
+<td>Rated Broad / Moderate / Narrow</td>
+<td>7 / 14 / 8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Broadest patents</strong></p>
+<ul>
+<li><strong>US10033456</strong> (73 words): selecting, based on a rotating platform's orientation, which of several stationary probes communicates wirelessly with a probe on the rotating platform. Any multi-antenna contactless rotary link that switches receivers by angle would likely fall within it.</li>
+<li><strong>US12283988</strong> (74 words): an infrastructure transmitter sending data to a vehicle's lidar on a modulated optical signal. It's hard to avoid for anyone who uses lidar as a data receiver.</li>
+<li><strong>US11848487</strong> (88 words): a vehicle comparing a remote device's signal strength at two Bluetooth radios to work out where the device is. The technique is common, which makes the claim broad but also possibly more exposed to prior-art challenges.</li>
+<li><strong>US11804896</strong> (92 words): sending millimeter-wave signals across a rotary joint into a dielectric waveguide cable aligned with the rotation axis.</li>
+<li><strong>US10967856</strong> (95 words): sending device-discovery radio signals on two or more channels, recognizing a pedestrian from the responses, and controlling the vehicle accordingly.</li>
+</ul>
+<p><strong>By cluster and family</strong></p>
+<p>The strongest issued claims are in the sensor-as-channel cluster (three of its six issued patents rated Broad) and the rotary-link cluster (three Broad out of 14 issued, but also three Narrow). In the rotary-link cluster, the broad continuations survive while older, narrower or superseded filings lapsed. Telematics claims are mostly moderate and tied to specific hardware layouts; the one broad claim (US11848487) is the method-level continuation. Most families show continuations broadening their parents' claims, a sign the families are being actively developed rather than just maintained:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Filings (filed)</th>
+<th>Shortest independent claim, in filing order</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multi-probe rotary link</td>
+<td>3 (2016–2018)</td>
+<td>101w → 73w → 150w</td>
+<td>Broadened, then narrowed</td>
+</tr>
+<tr>
+<td>Optical ring-beam rotary link</td>
+<td>3 (2016–2019)</td>
+<td>250w → 168w (lapsed) → 166w (lapsed)</td>
+<td>Broadened, but both continuations lapsed; the narrow parent remains</td>
+</tr>
+<tr>
+<td>Bearing-waveguide rotary joint</td>
+<td>4 (2017–2023)</td>
+<td>406w (lapsed) → 193w → 125w → 131w</td>
+<td>Broadened sharply, then split into radar and lidar versions</td>
+</tr>
+<tr>
+<td>Dielectric waveguide cable rotary link</td>
+<td>3 (2019–2021)</td>
+<td>175w (lapsed) → 144w (lapsed) → 92w</td>
+<td>Broadening; the two older patents lapsed</td>
+</tr>
+<tr>
+<td>OFDM rotary data link</td>
+<td>2 (2020–2024)</td>
+<td>277w → pending</td>
+<td>Pending continuation</td>
+</tr>
+<tr>
+<td>Telematics unit, cellular</td>
+<td>2 (2020–2022)</td>
+<td>179w → 143w</td>
+<td>Broadened slightly; continuation centers on antenna layout</td>
+</tr>
+<tr>
+<td>Telematics unit, Bluetooth</td>
+<td>2 (2020–2022)</td>
+<td>88w → 88w</td>
+<td>Same length; continuation claims a broader positioning method</td>
+</tr>
+<tr>
+<td>Pedestrian radio detection</td>
+<td>3 (2016–2021)</td>
+<td>185w → 95w → 121w</td>
+<td>Broadened, then added motion data</td>
+</tr>
+<tr>
+<td>Lidar-based communication</td>
+<td>4 (2019–2025)</td>
+<td>216w → 106w → 74w → pending</td>
+<td>Broadening; pending continuation</td>
+</tr>
+<tr>
+<td>Antenna on charger</td>
+<td>2 (2021–2025)</td>
+<td>180w → pending</td>
+<td>Pending continuation</td>
+</tr>
+<tr>
+<td>Dual circular polarization antenna</td>
+<td>3 (2021–2025)</td>
+<td>167w → 111w → pending</td>
+<td>Broadened; pending continuation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caveats:</strong> international filing depth, maintenance-fee status beyond the five lapses noted, and litigation history are not yet included.</p>
+<h3>Coverage: issued patents vs. pending applications</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Visible?</th>
+<th>Waymo (in scope)</th>
+<th>Tesla (in scope)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Issued patent</td>
+<td>Yes</td>
+<td>29 (5 lapsed)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Published application (pending)</td>
+<td>Yes</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Published application (abandoned)</td>
+<td>Yes, excluded</td>
+<td>6 among the candidates, including a 2024 pedestrian-radio continuation</td>
+<td>2 among the candidates, including an "antenna system and Wi-Fi router" application (2020)</td>
+</tr>
+<tr>
+<td>Unpublished nonprovisional</td>
+<td>No</td>
+<td>Not visible (one abandoned, unpublished 2013 pedestrian-radio filing appears in records)</td>
+<td>Not visible (one docketed 2025 wireless-charging filing)</td>
+</tr>
+<tr>
+<td>Provisional</td>
+<td>Title only, once claimed</td>
+<td>3 among the candidates (2015–2020), all already followed by published filings</td>
+<td>14 among the candidates (2012–2025), 5 of them on wireless charging</td>
+</tr>
+<tr>
+<td>Foreign / PCT</td>
+<td>Partly</td>
+<td>3 PCT records among the candidates</td>
+<td>6 PCT records among the candidates</td>
+</tr>
+</tbody>
+</table>
+<p>No patent-count disclosure was available for comparison. Waymo is a private Alphabet subsidiary and publishes no patent counts, and this run didn't find a count in Tesla's 10-K. Recent filings are under-counted by construction. Waymo's three visible provisionals (2015, 2019 and 2020) were all followed by the published filings analyzed here, so they give no hint of upcoming work. Tesla's provisional titles show where its recent wireless filing is going: all five of its visible provisionals from 2023–2025 concern wireless vehicle charging, which is out of scope here.</p>
+<table>
+<thead>
+<tr>
+<th>Filed</th>
+<th>Company</th>
+<th>Provisional title (most recent)</th>
+<th>Published follow-on?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-03</td>
+<td>Tesla</td>
+<td>Object detection in wireless charging</td>
+<td>Yes (US20260299157A1)</td>
+</tr>
+<tr>
+<td>2024-09</td>
+<td>Tesla</td>
+<td>Dynamic adjustment for wireless charging coupling coefficients</td>
+<td>Yes (US20260070449A1)</td>
+</tr>
+<tr>
+<td>2024-05</td>
+<td>Tesla</td>
+<td>Switch configuration control for wireless charging circuits</td>
+<td>Yes (US20250373083A1)</td>
+</tr>
+<tr>
+<td>2021-08</td>
+<td>Tesla</td>
+<td>Vehicle data communication management based on multi-part network interactions</td>
+<td>Yes (US12756709)</td>
+</tr>
+<tr>
+<td>2020-12</td>
+<td>Waymo</td>
+<td>Antenna on charger infrastructure</td>
+<td>Yes (US12403790)</td>
+</tr>
+<tr>
+<td>2019-12</td>
+<td>Waymo</td>
+<td>Systems and methods for data communication via a rotary link</td>
+<td>Yes (US12216231)</td>
+</tr>
+</tbody>
+</table>
+<h3>Tesla: scale and momentum</h3>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Waymo</th>
+<th>Tesla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2007</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2025 *</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Years with no in-scope filings by either company are omitted. * Incomplete window.</p>
+<svg class="chart" viewBox="0 0 760 280" width="100%" role="img" aria-label="In-scope filings per year, Waymo vs Tesla">
+<rect class="shade" x="638.7" y="30" width="55.3" height="210"/>
+<text x="634.7" y="44" text-anchor="end">Incomplete →</text>
+<line class="grid" x1="40" x2="690" y1="240.0" y2="240.0"/><text x="32" y="244.0" text-anchor="end">0</text>
+<line class="grid" x1="40" x2="690" y1="187.5" y2="187.5"/><text x="32" y="191.5" text-anchor="end">2</text>
+<line class="grid" x1="40" x2="690" y1="135.0" y2="135.0"/><text x="32" y="139.0" text-anchor="end">4</text>
+<line class="grid" x1="40" x2="690" y1="82.5" y2="82.5"/><text x="32" y="86.5" text-anchor="end">6</text>
+<line class="grid" x1="40" x2="690" y1="30.0" y2="30.0"/><text x="32" y="34.0" text-anchor="end">8</text>
+<text x="40.0" y="258" text-anchor="middle">2007</text>
+<text x="108.4" y="258" text-anchor="middle">2009</text>
+<text x="176.8" y="258" text-anchor="middle">2011</text>
+<text x="245.3" y="258" text-anchor="middle">2013</text>
+<text x="313.7" y="258" text-anchor="middle">2015</text>
+<text x="382.1" y="258" text-anchor="middle">2017</text>
+<text x="450.5" y="258" text-anchor="middle">2019</text>
+<text x="518.9" y="258" text-anchor="middle">2021</text>
+<text x="587.4" y="258" text-anchor="middle">2023</text>
+<text x="655.8" y="258" text-anchor="middle">2025</text>
+<text x="690.0" y="258" text-anchor="middle">2026</text>
+<polyline class="l1" points="40.0,240.0 74.2,240.0 108.4,240.0 142.6,240.0 176.8,240.0 211.1,240.0 245.3,240.0 279.5,240.0 313.7,213.8 347.9,161.2 382.1,187.5 416.3,213.8 450.5,82.5 484.7,135.0 518.9,82.5 553.2,161.2 587.4,161.2 621.6,187.5 655.8,161.2 690.0,240.0"/>
+<circle class="d1" cx="313.7" cy="213.8" r="3.5"><title>Waymo 2015: 1</title></circle>
+<circle class="d1" cx="347.9" cy="161.2" r="3.5"><title>Waymo 2016: 3</title></circle>
+<circle class="d1" cx="382.1" cy="187.5" r="3.5"><title>Waymo 2017: 2</title></circle>
+<circle class="d1" cx="416.3" cy="213.8" r="3.5"><title>Waymo 2018: 1</title></circle>
+<circle class="d1" cx="450.5" cy="82.5" r="3.5"><title>Waymo 2019: 6</title></circle>
+<circle class="d1" cx="484.7" cy="135.0" r="3.5"><title>Waymo 2020: 4</title></circle>
+<circle class="d1" cx="518.9" cy="82.5" r="3.5"><title>Waymo 2021: 6</title></circle>
+<circle class="d1" cx="553.2" cy="161.2" r="3.5"><title>Waymo 2022: 3</title></circle>
+<circle class="d1" cx="587.4" cy="161.2" r="3.5"><title>Waymo 2023: 3</title></circle>
+<circle class="d1" cx="621.6" cy="187.5" r="3.5"><title>Waymo 2024: 2</title></circle>
+<circle class="d1" cx="655.8" cy="161.2" r="3.5"><title>Waymo 2025: 3</title></circle>
+<text class="label" x="698.0" y="234.0">Waymo</text>
+<polyline class="l2" points="40.0,213.8 74.2,240.0 108.4,240.0 142.6,240.0 176.8,240.0 211.1,187.5 245.3,240.0 279.5,240.0 313.7,240.0 347.9,240.0 382.1,240.0 416.3,240.0 450.5,240.0 484.7,240.0 518.9,240.0 553.2,213.8 587.4,213.8 621.6,240.0 655.8,240.0 690.0,240.0"/>
+<circle class="d2" cx="40.0" cy="213.8" r="3.5"><title>Tesla 2007: 1</title></circle>
+<circle class="d2" cx="211.1" cy="187.5" r="3.5"><title>Tesla 2012: 2</title></circle>
+<circle class="d2" cx="553.2" cy="213.8" r="3.5"><title>Tesla 2022: 1</title></circle>
+<circle class="d2" cx="587.4" cy="213.8" r="3.5"><title>Tesla 2023: 1</title></circle>
+<text class="label" x="698.0" y="254.0">Tesla</text>
+<line class="axis" x1="40" x2="690" y1="240.0" y2="240.0"/>
+</svg>
+
+<p><em>In-scope filings per year by filing date. The shaded area (about June 2025 onward) is incomplete for both companies.</em></p>
+<p><strong>Scale.</strong> In vehicular wireless communication, Waymo's visible portfolio is roughly seven times Tesla's (34 filings against 5), and Waymo has kept filing every year since 2015, while Tesla's in-scope filings come in two bursts, 2007–2012 and 2022–2023. Tesla is known for filing relatively few patents, and its 2014 pledge not to enforce patents against good-faith users lowers the payoff from filing. So the gap says more about filing strategy than about engineering capability. Also, this search relied on title keywords, and Tesla filings with less obvious titles may be missed.</p>
+<p><strong>Momentum and what it suggests.</strong> Waymo has eight in-scope filings from 2023–2025 (five still pending), while Tesla has two from 2022–2023 and none pending. Both are large companies, so these are trends within the subject area, not strategy. Still, Tesla's visible recent wireless activity is concentrated in wireless charging (excluded here), and its communications-titled filings are mostly wired networks: battery-module communication, a TDMA Ethernet/CAN vehicle network and on-chip interconnects. </p>
+<style>
+/* Annotation layer — inlined into memo HTML alongside annotate.js */
+mark.ann { background: rgba(250, 210, 50, 0.45); color: inherit; border-radius: 2px;
+           padding: 0 1px; cursor: pointer; }
+mark.ann.has-note { border-bottom: 2px dotted rgba(180, 130, 0, 0.9); }
+mark.ann mark.ann { background: rgba(250, 190, 30, 0.55); }
+@media (prefers-color-scheme: dark) {
+  mark.ann { background: rgba(250, 210, 50, 0.28); }
+  mark.ann mark.ann { background: rgba(250, 210, 50, 0.42); }
+}
+.ann-flag { display: inline-block; font-size: 0.72em; vertical-align: super;
+            color: var(--series-1, #2a78d6); cursor: pointer; user-select: none;
+            font-family: system-ui, sans-serif; margin-left: 2px; }
+#ann-toolbar { position: absolute; z-index: 40; display: none; gap: 4px;
+               background: var(--ink-1, #0b0b0b); border-radius: 6px; padding: 4px;
+               font-family: system-ui, sans-serif; font-size: 12.5px;
+               box-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+#ann-toolbar button { background: none; border: none; color: var(--page, #f9f9f7);
+               padding: 4px 9px; cursor: pointer; border-radius: 4px; font-size: 12.5px; }
+#ann-toolbar button:hover { background: rgba(255,255,255,0.18); }
+#ann-panel { position: absolute; z-index: 41; display: none; width: min(340px, 86vw);
+             background: var(--surface-1, #fcfcfb); border: 1px solid var(--border, rgba(0,0,0,0.12));
+             border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+             font-family: system-ui, sans-serif; font-size: 13px; padding: 12px;
+             color: var(--ink-1, #0b0b0b); }
+#ann-panel .ann-quote { font-style: italic; color: var(--ink-2, #52514e);
+             border-left: 3px solid var(--baseline, #c3c2b7); padding-left: 8px;
+             margin: 0 0 8px; max-height: 60px; overflow: hidden; }
+#ann-panel textarea { width: 100%; box-sizing: border-box; min-height: 52px; resize: vertical;
+             font: 13px system-ui, sans-serif; padding: 6px; border-radius: 5px;
+             border: 1px solid var(--grid, #e1e0d9); background: var(--page, #f9f9f7);
+             color: var(--ink-1, #0b0b0b); }
+#ann-panel .ann-row { display: flex; justify-content: space-between; align-items: center;
+             margin-top: 8px; gap: 6px; }
+#ann-panel button { font: 12.5px system-ui, sans-serif; padding: 4px 10px; cursor: pointer;
+             border-radius: 5px; border: 1px solid var(--grid, #e1e0d9);
+             background: var(--page, #f9f9f7); color: var(--ink-1, #0b0b0b); }
+#ann-panel button.primary { background: var(--series-1, #2a78d6); color: #fff; border-color: transparent; }
+#ann-panel button.danger { color: var(--series-neg, #e34948); }
+.ann-reply { margin: 8px 0 0; padding: 7px 9px; border-radius: 6px;
+             background: var(--page, #f9f9f7); border: 1px solid var(--grid, #e1e0d9); }
+.ann-reply.claude { border-left: 3px solid var(--series-1, #2a78d6); }
+.ann-reply .ann-meta { font-size: 11px; color: var(--ink-muted, #898781); margin-bottom: 3px; }
+#ann-bar { position: fixed; top: 10px; right: 12px; z-index: 39;
+           font-family: system-ui, sans-serif; font-size: 12px;
+           background: var(--surface-1, #fcfcfb); border: 1px solid var(--border, rgba(0,0,0,0.12));
+           border-radius: 999px; padding: 5px 6px 5px 12px; display: flex; align-items: center;
+           gap: 6px; color: var(--ink-2, #52514e); box-shadow: 0 1px 6px rgba(0,0,0,0.10); }
+#ann-bar button { font: 12px system-ui, sans-serif; padding: 3px 10px; cursor: pointer;
+           border-radius: 999px; border: 1px solid var(--grid, #e1e0d9);
+           background: var(--page, #f9f9f7); color: var(--ink-1, #0b0b0b); }
+#ann-bar .dirty { color: var(--series-neg, #e34948); font-weight: 600; }
+
+</style>
+<script type="application/json" id="annotations-data">{"version":1,"doc":"waymo-llc-wireless-communications-v2-report","annotations":[],"deleted":[]}</script>
+<script>
+/* Annotation layer for investment memos.
+ * Highlights + comments anchored by quote/prefix/suffix (W3C-annotation style),
+ * autosaved to localStorage, exported to a sidecar {doc}.annotations.json.
+ * Claude replies are merged in from the sidecar / embedded #annotations-data block. */
+(function () {
+  "use strict";
+  var ROOT = document.body;
+  var DOC = (location.pathname.split("/").pop() || "memo").replace(/\.html?$/, "");
+  var LS_KEY = "ann:" + DOC;
+  var CTX = 40; // prefix/suffix anchor length
+
+  var store = { version: 1, doc: DOC, annotations: [], deleted: [] };
+  var fileHandle = null;
+  var dirty = false;
+  var pending = null; // captured selection anchor awaiting toolbar action
+
+  function uid(p) { return p + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7); }
+  function now() { return new Date().toISOString(); }
+
+  // ---------- text index over annotatable text nodes ----------
+  function indexable(n) {
+    var p = n.parentNode;
+    if (!p || !p.closest) return false;
+    var tag = p.nodeName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") return false;
+    if (p.namespaceURI && p.namespaceURI.indexOf("svg") !== -1) return false;
+    if (p.closest("#ann-panel,#ann-toolbar,#ann-bar,#ann-orphans,#tip,svg")) return false;
+    return true;
+  }
+  function buildIndex() {
+    var w = document.createTreeWalker(ROOT, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return indexable(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }
+    });
+    var parts = [], nodes = [], pos = 0, n;
+    while ((n = w.nextNode())) { nodes.push({ node: n, start: pos }); parts.push(n.nodeValue); pos += n.nodeValue.length; }
+    return { text: parts.join(""), nodes: nodes };
+  }
+  function posAfter(idx, el) {
+    for (var i = 0; i < idx.nodes.length; i++) {
+      if (el.compareDocumentPosition(idx.nodes[i].node) & Node.DOCUMENT_POSITION_FOLLOWING) return idx.nodes[i].start;
+    }
+    return idx.text.length;
+  }
+
+  // ---------- wrapping ----------
+  function wrapChars(s, e, ann) {
+    var idx = buildIndex(), segs = [];
+    idx.nodes.forEach(function (rec) {
+      var ns = rec.start, ne = ns + rec.node.nodeValue.length;
+      var a = Math.max(s, ns), b = Math.min(e, ne);
+      if (a < b) segs.push({ node: rec.node, from: a - ns, to: b - ns });
+    });
+    var last = null;
+    segs.forEach(function (sg) {
+      var node = sg.node;
+      if (sg.to < node.nodeValue.length) node.splitText(sg.to);
+      var target = sg.from > 0 ? node.splitText(sg.from) : node;
+      var m = document.createElement("mark");
+      m.className = "ann";
+      m.dataset.annId = ann.id;
+      target.parentNode.insertBefore(m, target);
+      m.appendChild(target);
+      last = m;
+    });
+    decorate(ann);
+    return last;
+  }
+  function marksFor(id) { return Array.prototype.slice.call(document.querySelectorAll('mark.ann[data-ann-id="' + id + '"]')); }
+  function decorate(ann) {
+    var ms = marksFor(ann.id);
+    var flagged = !!(ann.note || (ann.replies && ann.replies.length));
+    ms.forEach(function (m) { m.classList.toggle("has-note", flagged); });
+    var old = document.querySelector('.ann-flag[data-ann-id="' + ann.id + '"]');
+    if (old) old.remove();
+    if (flagged && ms.length) {
+      var f = document.createElement("span");
+      f.className = "ann-flag"; f.dataset.annId = ann.id;
+      f.textContent = "◆" + ((ann.replies && ann.replies.length) ? ann.replies.length : "");
+      ms[ms.length - 1].after(f);
+    }
+  }
+  function unwrap(id) {
+    marksFor(id).forEach(function (m) {
+      while (m.firstChild) m.parentNode.insertBefore(m.firstChild, m);
+      m.remove();
+    });
+    var f = document.querySelector('.ann-flag[data-ann-id="' + id + '"]');
+    if (f) f.remove();
+    ROOT.normalize();
+  }
+
+  // ---------- anchoring ----------
+  function locate(ann) {
+    var idx = buildIndex(), t = idx.text, s = -1;
+    if (ann.prefix || ann.suffix) {
+      var i = t.indexOf((ann.prefix || "") + ann.quote + (ann.suffix || ""));
+      if (i !== -1) s = i + (ann.prefix || "").length;
+    }
+    if (s === -1) s = t.indexOf(ann.quote);
+    if (s === -1) return null;
+    return { start: s, end: s + ann.quote.length };
+  }
+  function applyAll() {
+    store.annotations.forEach(function (ann) {
+      if (marksFor(ann.id).length) { decorate(ann); return; }
+      var span = locate(ann);
+      if (span) { ann.orphan = false; wrapChars(span.start, span.end, ann); }
+      else ann.orphan = true;
+    });
+    renderOrphans();
+    renderBar();
+  }
+  function renderOrphans() {
+    var box = document.getElementById("ann-orphans");
+    var orphans = store.annotations.filter(function (a) { return a.orphan; });
+    if (!orphans.length) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "ann-orphans";
+      box.style.cssText = "margin-top:2em;padding:10px 14px;border:1px dashed var(--baseline,#c3c2b7);border-radius:8px;font:13px system-ui,sans-serif;color:var(--ink-2,#52514e)";
+      ROOT.appendChild(box);
+    }
+    box.innerHTML = "<strong>Annotations that no longer match the text</strong>";
+    orphans.forEach(function (a) {
+      var d = document.createElement("div");
+      d.style.marginTop = "6px";
+      d.textContent = "“" + a.quote.slice(0, 90) + (a.quote.length > 90 ? "…" : "") + "”" + (a.note ? " — " + a.note : "");
+      box.appendChild(d);
+    });
+  }
+
+  // ---------- persistence ----------
+  function persistLocal() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {}
+    dirty = true;
+    renderBar();
+  }
+  function mergeStores(a, b) {
+    if (!a) return b || store; if (!b) return a;
+    var deleted = {}, map = {};
+    (a.deleted || []).concat(b.deleted || []).forEach(function (id) { deleted[id] = 1; });
+    function take(x) {
+      if (deleted[x.id]) return;
+      var ex = map[x.id];
+      if (!ex) { map[x.id] = JSON.parse(JSON.stringify(x)); return; }
+      var keep = ((x.updatedAt || "") > (ex.updatedAt || "")) ? JSON.parse(JSON.stringify(x)) : ex;
+      var rmap = {};
+      (ex.replies || []).concat(x.replies || []).forEach(function (r) { rmap[r.id] = r; });
+      keep.replies = Object.keys(rmap).map(function (k) { return rmap[k]; })
+        .sort(function (p, q) { return (p.createdAt || "") < (q.createdAt || "") ? -1 : 1; });
+      map[x.id] = keep;
+    }
+    (a.annotations || []).forEach(take);
+    (b.annotations || []).forEach(take);
+    return { version: 1, doc: DOC, annotations: Object.keys(map).map(function (k) { return map[k]; }), deleted: Object.keys(deleted) };
+  }
+  function loadInitial() {
+    var embedded = null, local = null, el = document.getElementById("annotations-data");
+    if (el) { try { embedded = JSON.parse(el.textContent); } catch (e) {} }
+    try { local = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) {}
+    store = mergeStores(embedded, local);
+    dirty = false;
+    applyAll();
+  }
+  async function saveFile() {
+    var json = JSON.stringify(store, null, 2);
+    if (window.showSaveFilePicker) {
+      try {
+        if (!fileHandle) fileHandle = await window.showSaveFilePicker({
+          suggestedName: DOC + ".annotations.json",
+          types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+        });
+        var w = await fileHandle.createWritable();
+        await w.write(json); await w.close();
+        dirty = false; renderBar(); return;
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    var blob = new Blob([json], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = DOC + ".annotations.json";
+    a.click();
+    dirty = false; renderBar();
+  }
+  function loadFilePrompt() {
+    var inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".json,application/json";
+    inp.onchange = function () {
+      var f = inp.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var parsed = JSON.parse(r.result);
+          store.annotations.forEach(function (a) { unwrap(a.id); });
+          store = mergeStores(store, parsed);
+          applyAll(); persistLocal(); dirty = false; renderBar();
+        } catch (e) { alert("Could not parse annotations file."); }
+      };
+      r.readAsText(f);
+    };
+    inp.click();
+  }
+
+  // ---------- UI: bar, toolbar, panel ----------
+  var bar = document.createElement("div"); bar.id = "ann-bar"; document.body.appendChild(bar);
+  function renderBar() {
+    var n = store.annotations.filter(function (a) { return !a.orphan; }).length;
+    bar.innerHTML = "";
+    var label = document.createElement("span");
+    label.textContent = n + " annotation" + (n === 1 ? "" : "s");
+    if (dirty) { var d = document.createElement("span"); d.className = "dirty"; d.textContent = "•"; d.title = "Unsaved changes"; label.appendChild(d); }
+    bar.appendChild(label);
+    var save = document.createElement("button"); save.textContent = "Save"; save.title = "Write sidecar " + DOC + ".annotations.json"; save.onclick = saveFile;
+    var load = document.createElement("button"); load.textContent = "Load"; load.title = "Import an annotations JSON (e.g., after Claude replies)"; load.onclick = loadFilePrompt;
+    bar.appendChild(save); bar.appendChild(load);
+  }
+
+  var toolbar = document.createElement("div"); toolbar.id = "ann-toolbar"; document.body.appendChild(toolbar);
+  var hlBtn = document.createElement("button"); hlBtn.textContent = "Highlight";
+  var cmBtn = document.createElement("button"); cmBtn.textContent = "Comment";
+  toolbar.appendChild(hlBtn); toolbar.appendChild(cmBtn);
+
+  var panel = document.createElement("div"); panel.id = "ann-panel"; document.body.appendChild(panel);
+  function hideToolbar() { toolbar.style.display = "none"; pending = null; }
+  function hidePanel() { panel.style.display = "none"; panel.dataset.annId = ""; }
+
+  function captureSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var text = sel.toString();
+    if (!text.trim() || text.length > 4000) return null;
+    var r = sel.getRangeAt(0);
+    var anc = r.commonAncestorContainer;
+    var ancEl = anc.nodeType === 1 ? anc : anc.parentNode;
+    if (!ancEl || !ancEl.closest || !ROOT.contains(ancEl)) return null;
+    if (ancEl.closest("#ann-panel,#ann-toolbar,#ann-bar,svg")) return null;
+    var startSent = document.createElement("span"), endSent = document.createElement("span");
+    var r2 = r.cloneRange(); r2.collapse(false); r2.insertNode(endSent);
+    var r1 = r.cloneRange(); r1.collapse(true); r1.insertNode(startSent);
+    var idx = buildIndex();
+    var s = posAfter(idx, startSent), e = posAfter(idx, endSent);
+    startSent.remove(); endSent.remove(); ROOT.normalize();
+    if (e <= s) return null;
+    var rect = r.getBoundingClientRect();
+    return {
+      start: s, end: e,
+      quote: idx.text.slice(s, e),
+      prefix: idx.text.slice(Math.max(0, s - CTX), s),
+      suffix: idx.text.slice(e, e + CTX),
+      rect: rect
+    };
+  }
+  document.addEventListener("mouseup", function (ev) {
+    if (toolbar.contains(ev.target) || panel.contains(ev.target) || bar.contains(ev.target)) return;
+    setTimeout(function () {
+      var cap = captureSelection();
+      if (!cap) { hideToolbar(); return; }
+      pending = cap;
+      toolbar.style.display = "flex";
+      toolbar.style.left = Math.max(8, window.scrollX + cap.rect.left) + "px";
+      toolbar.style.top = (window.scrollY + cap.rect.bottom + 6) + "px";
+    }, 0);
+  });
+  function createAnnotation(withComment) {
+    if (!pending) return;
+    var ann = {
+      id: uid("a"), quote: pending.quote, prefix: pending.prefix, suffix: pending.suffix,
+      note: null, author: "user", createdAt: now(), updatedAt: now(), replies: []
+    };
+    store.annotations.push(ann);
+    var lastMark = wrapChars(pending.start, pending.end, ann);
+    persistLocal(); renderBar();
+    var rect = pending.rect;
+    hideToolbar();
+    window.getSelection().removeAllRanges();
+    if (withComment && lastMark) openPanel(ann.id, rect);
+  }
+  hlBtn.onclick = function () { createAnnotation(false); };
+  cmBtn.onclick = function () { createAnnotation(true); };
+
+  function annById(id) { return store.annotations.filter(function (a) { return a.id === id; })[0]; }
+  function openPanel(id, rect) {
+    var ann = annById(id); if (!ann) return;
+    panel.dataset.annId = id;
+    panel.innerHTML = "";
+    var q = document.createElement("p"); q.className = "ann-quote";
+    q.textContent = "“" + ann.quote.slice(0, 160) + (ann.quote.length > 160 ? "…" : "") + "”";
+    panel.appendChild(q);
+    var ta = document.createElement("textarea");
+    ta.placeholder = "Add a comment…"; ta.value = ann.note || "";
+    panel.appendChild(ta);
+    (ann.replies || []).forEach(function (r) {
+      var d = document.createElement("div"); d.className = "ann-reply" + (r.author === "claude" ? " claude" : "");
+      var meta = document.createElement("div"); meta.className = "ann-meta";
+      meta.textContent = (r.author === "claude" ? "Claude" : "You") + " · " + (r.createdAt || "").slice(0, 10);
+      var body = document.createElement("div"); body.textContent = r.text;
+      d.appendChild(meta); d.appendChild(body); panel.appendChild(d);
+    });
+    var replyTa = null;
+    if ((ann.replies || []).length) {
+      replyTa = document.createElement("textarea");
+      replyTa.placeholder = "Reply…"; replyTa.style.marginTop = "8px"; replyTa.style.minHeight = "40px";
+      panel.appendChild(replyTa);
+    }
+    var row = document.createElement("div"); row.className = "ann-row";
+    var left = document.createElement("div"); var right = document.createElement("div");
+    var rm = document.createElement("button"); rm.className = "danger"; rm.textContent = "Remove";
+    rm.onclick = function () {
+      unwrap(id);
+      store.annotations = store.annotations.filter(function (a) { return a.id !== id; });
+      store.deleted.push(id);
+      persistLocal(); renderBar(); hidePanel();
+    };
+    left.appendChild(rm);
+    var closeB = document.createElement("button"); closeB.textContent = "Close"; closeB.onclick = hidePanel;
+    var saveB = document.createElement("button"); saveB.className = "primary"; saveB.textContent = "Save";
+    saveB.onclick = function () {
+      var note = ta.value.trim();
+      ann.note = note || null;
+      if (replyTa && replyTa.value.trim()) {
+        ann.replies.push({ id: uid("r"), author: "user", text: replyTa.value.trim(), createdAt: now() });
+      }
+      ann.updatedAt = now();
+      decorate(ann);
+      persistLocal(); hidePanel();
+    };
+    right.appendChild(closeB); right.appendChild(saveB);
+    row.appendChild(left); row.appendChild(right);
+    panel.appendChild(row);
+    panel.style.display = "block";
+    var top = window.scrollY + rect.bottom + 8;
+    var left2 = Math.min(window.scrollX + rect.left, window.scrollX + document.documentElement.clientWidth - panel.offsetWidth - 16);
+    panel.style.top = top + "px";
+    panel.style.left = Math.max(8, left2) + "px";
+    ta.focus();
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.classList && (t.classList.contains("ann") || t.classList.contains("ann-flag"))) {
+      var id = t.dataset.annId;
+      hideToolbar();
+      openPanel(id, t.getBoundingClientRect());
+      ev.stopPropagation();
+    } else if (!panel.contains(t) && panel.style.display === "block") {
+      hidePanel();
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { hidePanel(); hideToolbar(); }
+  });
+
+  loadInitial();
+})();
+
+</script>
+</body>
+</html>

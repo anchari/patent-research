@@ -8,7 +8,7 @@ This workflow generates a plain-English portfolio analysis for any company's pat
 
 Researching a company's patent portfolio in a given technology area is slow, manual work: you have to find every legal entity name the company has filed under (including acquired subsidiaries), search USPTO by assignee, weed out irrelevant results that title-keyword searches inevitably drag in, read dense legal-language abstracts to figure out what each patent actually does, and then synthesize all of that into something a human can use for competitive/technical analysis. This repo automates the mechanical/slow parts and pairs them with an LLM for the parts that need judgment.
 
-It's a hybrid Python scripts + Claude Code skill workflow (`/patent-search [company] | [subject]`) — see the full step-by-step breakdown below. Two example runs are committed: Tropos Networks (62 wireless-networking patents, 2005–2017) and Waymo LLC (17 wireless-communications patents, 2017–2025, with full narrative report).
+It's a hybrid Python scripts + Claude Code skill workflow (`/patent-search [company] | [subject]`) — see the full step-by-step breakdown below. Two example runs are committed: Tropos Networks (62 wireless-networking patents, 2005–2017) and Waymo LLC (29 issued patents and 5 pending applications in vehicular wireless communications, 2015–2025, with a full narrative report and a comparison against Tesla).
 
 See `PRD.md` for use cases, requirements and the roadmap (including backlog and future ideas), and `DESIGN.md` for the full system design, data sources and known limitations (e.g., the 404-as-empty-result quirk in the USPTO API, fragility of Google Patents scraping).
 
@@ -167,5 +167,6 @@ Coverage limits: the USPTO data only shows issued patents and published applicat
 | File | Description |
 |---|---|
 | `data/tropos-networks-inc-wireless-patents.csv` | 62 issued patents assigned to Tropos Networks, Inc. (wireless networking, 2005–2017) |
-| `data/waymo-llc-wireless-communications-patents.csv` | 17 patents assigned to Waymo LLC (wireless communications, 2017–2025) |
-| `data/waymo-llc-wireless-communications-report.md` | Narrative analysis of Waymo's wireless communications portfolio |
+| `data/waymo-llc-wireless-communications-v2-patents.csv` | 29 issued patents and 5 pending applications assigned to Waymo LLC (vehicular wireless communications, 2015–2025) |
+| `data/waymo-llc-wireless-communications-v2-competitors-patents.csv` | 5 issued Tesla, Inc. patents in the same scope, for the competitor comparison |
+| `data/waymo-llc-wireless-communications-v2-report.md` | Narrative analysis of Waymo's vehicular wireless communications portfolio, compared against Tesla (also as `.html`) |

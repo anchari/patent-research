@@ -60,6 +60,11 @@ def fetch_applications(assignee_name: str, api_key: str, keywords: list[str]) ->
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 break  # zero results — not an error
+            if e.code == 413 and limit > 5:
+                # ODP rejects pages whose full records exceed its response size limit
+                limit = max(5, limit // 2)
+                print(f"  Response too large; retrying with page size {limit}", file=sys.stderr)
+                continue
             raise
 
         total = data.get("count", 0)
