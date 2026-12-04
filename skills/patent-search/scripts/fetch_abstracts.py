@@ -10,6 +10,8 @@ for each entry that has a patentNumber. Writes a JSON object mapping patent numb
 to abstract text.
 """
 
+from __future__ import annotations
+
 import sys
 import json
 import re

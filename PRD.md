@@ -34,7 +34,7 @@ Each layer stays honest about what the public record can show, and none of it is
 | Interface | Role | Spec |
 |---|---|---|
 | `/patent-search` Claude Code skill | Primary. Interactive, judgment-in-the-loop workflow | `skills/patent-search/SKILL.md` |
-| Python scripts (`fetch_*.py`, `odp_client.py`) | Mechanical data-fetch layer used by both interfaces | `README.md`, `DESIGN.md` |
+| Python scripts (`skills/patent-search/scripts/`: `fetch_*.py`, `odp_client.py`) | Mechanical data-fetch layer used by both interfaces; bundled in the skill so it installs as one folder | `README.md`, `DESIGN.md` |
 | Local web app | Secondary, **incomplete**. Runs an earlier version of the workflow through a browser UI; not functionally equivalent to the skill | `webapp/PRD.md`, `webapp/DESIGN.md` |
 
 This PRD covers the product as a whole. The web app PRD covers that interface's own requirements.
@@ -114,7 +114,7 @@ This PRD covers the product as a whole. The web app PRD covers that interface's 
 
   Enforced in `odp_client.py`, and in the skill's rules for ad hoc calls.
 - **Polite Google Patents scraping:** sequential, with a delay between requests.
-- **Privacy:** research outputs are gitignored by default, and only the designated example report (Waymo, Markdown and HTML) is published. Public docs use generic examples, never the companies the owner has researched. API keys live only in the gitignored `.env`.
+- **Privacy:** research outputs are gitignored by default, and only the designated example report (Waymo, Markdown and HTML) is published. Public docs use generic examples, never the companies the owner has researched. API keys come from the `USPTO_API_KEY` environment variable or a gitignored `.env`, and are never passed on the command line or committed.
 - **Honesty about uncertainty:** reports state their data date, label inferences as inferences, and mark experimental analyses as experimental.
 - **Partial-failure tolerance:** one failed fetch doesn't abort a run.
 - **CLI stability:** script flags and output formats stay backward compatible.

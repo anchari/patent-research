@@ -2,19 +2,21 @@
 Fetch patent metadata for a list of USPTO application numbers.
 
 Usage:
-    python3 fetch_metadata.py app_numbers.txt YOUR_API_KEY
-    python3 fetch_metadata.py app_numbers.txt YOUR_API_KEY --output metadata.json
+    python3 fetch_metadata.py app_numbers.txt
+    python3 fetch_metadata.py app_numbers.txt --output metadata.json
 
 Reads application numbers from a file (one per line) or stdin ("-").
 Writes a JSON array to stdout or a file.
 """
+
+from __future__ import annotations
 
 import sys
 import json
 import time
 import argparse
 
-from odp_client import odp_get_json
+from odp_client import get_api_key, odp_get_json
 
 
 def fetch_metadata(app_number: str, api_key: str) -> dict:
@@ -55,12 +57,14 @@ def fetch_metadata(app_number: str, api_key: str) -> dict:
 def main():
     parser = argparse.ArgumentParser(description="Fetch USPTO patent metadata by application number")
     parser.add_argument("input", help="File of application numbers (one per line), or - for stdin")
-    parser.add_argument("api_key", help="USPTO ODP API key")
+    parser.add_argument("api_key", nargs="?", default=None,
+                        help="USPTO ODP API key (default: $USPTO_API_KEY, then USPTO_API_KEY in ./.env)")
     parser.add_argument("--output", help="Write JSON results to this file (default: stdout)")
     parser.add_argument("--delay", type=float, default=0.1,
                         help="Extra seconds between requests (default: 0.1), added on top of the "
                              "fixed ODP minimum spacing enforced by odp_client")
     args = parser.parse_args()
+    args.api_key = get_api_key(args.api_key)
 
     if args.input == "-":
         app_numbers = [line.strip() for line in sys.stdin if line.strip()]

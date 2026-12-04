@@ -68,21 +68,25 @@ The workflow is multi-step and interactive. Two confirmation checkpoints happen 
 
 ## Components
 
-### Scripts (this repo)
+### Scripts (`skills/patent-search/scripts/`)
+
+Python 3.9+, standard library only, bundled inside the skill so it installs as one folder. `odp_client.get_api_key()` resolves the ODP key from an explicit argument, then `$USPTO_API_KEY`, then `USPTO_API_KEY` in `./.env`; the fetch scripts' positional key argument is optional for that reason.
 
 | File | Role | Interface |
 |---|---|---|
 | `fetch_patents.py` | Query USPTO ODP API by assignee name; return all application numbers | CLI: assignee name + API key → text file of app numbers |
 | `fetch_metadata.py` | Fetch per-application structured metadata from ODP API | CLI: app numbers file + API key → `metadata.json` |
 | `fetch_abstracts.py` | Fetch abstract text for each issued patent from Google Patents | CLI: `metadata.json` → `abstracts.json` |
-| `odp_client.py` | Shared, rate-limited ODP access (`odp_get`, `odp_get_json`) used by the scripts, the web app and the skill's ad hoc calls | Library: URL + API key (+ params) → response body / JSON |
+| `odp_client.py` | Shared, rate-limited ODP access (`odp_get`, `odp_get_json`) and API key lookup (`get_api_key`), used by the scripts, the web app and the skill's ad hoc calls | Library: URL + API key (+ params) → response body / JSON |
 
 ### Agent skill (`skills/patent-search/`)
 
-The skill lives in the repo and is symlinked into the agent's skills folder (`~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex and Gemini CLI). It follows the Agent Skills `SKILL.md` format. Portability rules:
-- `$ARGUMENTS` (Claude Code's slash-command input) is optional: without it, the skill reads the request from the user's message.
-- The skill finds the repo root by resolving its own symlink, so it doesn't depend on the working directory.
-- The report annotation assets (`assets/annotate.css`, `assets/annotate.js`) ship with the skill, so there's no dependency on other skills or paths outside the repo.
+The skill folder is copied or symlinked into the agent's skills folder (`~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex and Gemini CLI). It follows the Agent Skills `SKILL.md` format. Portability rules:
+- **Self-contained folder.** `scripts/`, `references/` and `assets/` all live inside `skills/patent-search/`, and the skill refers to them relative to its own folder. Installers that copy or unzip the folder (no symlink, no repo) still work.
+- **Key from the environment.** The API key comes from `$USPTO_API_KEY` or `./.env` in the user's working directory, never from a path inside the repo, and is never passed on the command line.
+- **No slash-command dependency.** `$ARGUMENTS` (Claude Code's slash-command input) is a fast path; without it, the skill reads the request from the user's message, and the `description` carries natural-language trigger phrases.
+- **Progressive disclosure.** `SKILL.md` holds the workflow (Steps 1–9, about 270 lines). The CSV columns and report template are in `references/report-format.md`, read only at Steps 7–8, so they don't occupy context during search and filtering.
+- **Declared requirements.** The frontmatter `compatibility` field states the need for shell execution, network access, file writes and the API key.
 
 The skill (`SKILL.md`) drives the interactive workflow. It orchestrates the steps above, calls the scripts via Bash, handles the two confirmation checkpoints, generates summaries and categories, and writes the final CSV. The scripts are the mechanical data-fetch layer; Claude handles all judgment — entity disambiguation, search term quality, relevance filtering, summarization, and categorization.
 

@@ -1,7 +1,8 @@
 """
-Bridges the web backend to the existing root-level CLI scripts.
+Bridges the web backend to the CLI scripts bundled with the skill
+(skills/patent-search/scripts/).
 
-Adds the repo root to sys.path and re-exports the scripts' already-decomposed
+Adds that folder to sys.path and re-exports the scripts' already-decomposed
 core functions unmodified. The scripts themselves are never edited, so their
 command-line behavior (`python3 fetch_patents.py ...`) is unaffected — see
 PRD FR-13 / DESIGN.md "Reuse by direct import, zero script edits". All ODP
@@ -13,9 +14,9 @@ import sys
 import urllib.error
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "skills" / "patent-search" / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 from fetch_patents import fetch_applications, MAX_RESULTS  # noqa: E402
 from fetch_metadata import fetch_metadata  # noqa: E402

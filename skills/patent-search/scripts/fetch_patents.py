@@ -2,9 +2,9 @@
 Fetch patent applications for a company from the USPTO Open Data Portal API.
 
 Usage:
-    python3 fetch_patents.py "Tropos Networks" YOUR_API_KEY
-    python3 fetch_patents.py "Apple Inc" YOUR_API_KEY --keywords "noise cancellation" "audio processing"
-    python3 fetch_patents.py "Tropos Networks" YOUR_API_KEY --output app_numbers.txt
+    python3 fetch_patents.py "Tropos Networks"
+    python3 fetch_patents.py "Apple Inc" --keywords "noise cancellation" "audio processing"
+    python3 fetch_patents.py "Tropos Networks" --output app_numbers.txt
 
 Hard cap: retrieves at most 500 results. If the query matches more, the script exits
 with an error and instructions to narrow the search using --keywords.
@@ -12,11 +12,13 @@ with an error and instructions to narrow the search using --keywords.
 Returns a list of application numbers (one per line) to stdout or a file.
 """
 
+from __future__ import annotations
+
 import sys
 import urllib.error
 import argparse
 
-from odp_client import odp_get_json
+from odp_client import get_api_key, odp_get_json
 
 MAX_RESULTS = 500
 
@@ -97,7 +99,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("assignee", help='Assignee name (e.g. "Apple Inc")')
-    parser.add_argument("api_key", help="USPTO ODP API key")
+    parser.add_argument("api_key", nargs="?", default=None,
+                        help="USPTO ODP API key (default: $USPTO_API_KEY, then USPTO_API_KEY in ./.env)")
     parser.add_argument(
         "--keywords",
         nargs="+",
@@ -106,6 +109,7 @@ def main():
     )
     parser.add_argument("--output", help="Write application numbers to this file (default: stdout)")
     args = parser.parse_args()
+    args.api_key = get_api_key(args.api_key)
 
     keywords = args.keywords or []
     if keywords:

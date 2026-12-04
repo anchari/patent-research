@@ -13,11 +13,17 @@ through odp_get() so that the ODP limits hold machine-wide:
 
 The limits are fixed constants with no override, by design.
 
+The API key is resolved by get_api_key(): an explicit value, then the
+USPTO_API_KEY environment variable, then a .env file in the working directory.
+
 Usage:
-    from odp_client import odp_get, odp_get_json
+    from odp_client import get_api_key, odp_get, odp_get_json
+    api_key = get_api_key()
     data = odp_get_json("https://api.uspto.gov/api/v1/patent/applications/search",
                         api_key, params={"q": "...", "limit": 100})
 """
+
+from __future__ import annotations
 
 import json
 import os
@@ -39,6 +45,32 @@ BACKOFF_BASE_S = 2.0
 LOCK_PATH = os.path.join(tempfile.gettempdir(), "uspto-odp-client.lock")
 
 _thread_lock = threading.Lock()
+
+
+def get_api_key(explicit: str | None = None) -> str:
+    """Return the ODP API key: explicit value, else $USPTO_API_KEY, else USPTO_API_KEY in ./.env."""
+    if explicit:
+        return explicit
+    key = os.environ.get("USPTO_API_KEY", "").strip()
+    if key:
+        return key
+    env_path = os.path.join(os.getcwd(), ".env")
+    if os.path.isfile(env_path):
+        with open(env_path) as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("export "):
+                    line = line[len("export "):].lstrip()
+                name, sep, value = line.partition("=")
+                if sep and name.strip() == "USPTO_API_KEY":
+                    value = value.strip().strip('"').strip("'")
+                    if value:
+                        return value
+    raise SystemExit(
+        "Error: no USPTO ODP API key. Set USPTO_API_KEY in the environment "
+        "(or in a .env file in the working directory). Get a free key at "
+        "https://data.uspto.gov/apis/getting-started"
+    )
 
 
 class _OdpLock:
