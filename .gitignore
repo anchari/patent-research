@@ -1,4 +1,5 @@
 # Intermediate scratch files (reproducible via scripts)
+.patent-search/
 *.json
 *.txt
 !webapp/requirements.txt

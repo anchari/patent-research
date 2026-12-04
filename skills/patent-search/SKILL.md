@@ -16,9 +16,11 @@ $ARGUMENTS
 If the line above is empty or still reads literally as a `$ARGUMENTS` placeholder (agents that don't substitute arguments, or the skill was triggered by a plain request), take the request from the user's message instead. Accept either the `company | subject | competitors` form or plain language ("Waymo's wireless patents, compared with Tesla"). If the company or subject is missing, ask before doing anything else.
 
 **Paths.** Everything this skill needs ships in its own folder (the folder holding this `SKILL.md`), referred to below as `SKILL_DIR`:
-- `scripts/`: `fetch_patents.py`, `fetch_metadata.py`, `fetch_abstracts.py` and `odp_client.py` (Python 3.9+, standard library only). Run them by absolute path (`python3 "$SKILL_DIR/scripts/fetch_patents.py" ...`) from the user's working directory, so intermediate and output files land there.
+- `scripts/`: `fetch_patents.py`, `fetch_metadata.py`, `fetch_abstracts.py` and `odp_client.py` (Python 3.9+, standard library only). Run them by absolute path (`python3 "$SKILL_DIR/scripts/fetch_patents.py" ...`) from the user's working directory.
 - `references/report-format.md`: CSV columns and the report template. Read it at Step 7, not before.
 - `assets/`: the report annotation layer.
+
+**Working files.** Put every intermediate file (application-number lists, raw search results, metadata, abstracts, claims, helper scripts you write) in `.patent-search/[company-slug]-[subject-slug]/` under the working directory, created at the start of Step 3 (e.g., `--output .patent-search/apple-inc-noise-cancellation/app_numbers.txt`). Never write them to the working directory itself. Only the CSVs and reports from Steps 7–8 go in the working directory. Leave the working folder in place at the end, so the report can be rebuilt without re-fetching, and mention it in Step 9.
 
 **API key.** All USPTO calls need an Open Data Portal (ODP) API key. The scripts and `odp_client.get_api_key()` read it from the `USPTO_API_KEY` environment variable, then from a `.env` file in the working directory. Check for it before Step 1 (`[ -n "$USPTO_API_KEY" ] || grep -qs '^USPTO_API_KEY=' .env`). If neither has it, ask the user for a key (free at https://data.uspto.gov/apis/getting-started) and suggest they export it or put it in `.env`. Never pass the key as a command-line argument, and never print it.
 

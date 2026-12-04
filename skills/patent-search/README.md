@@ -66,7 +66,7 @@ In any agent, plain language works too, e.g. "Analyze Meta Platforms' augmented 
 
 ## Outputs
 
-All written to the current working directory:
+The CSVs and reports are written to the current working directory. Intermediate files (search results, metadata, abstracts, claims) go in `.patent-search/[company]-[subject]/` under it, so they don't clutter the folder; delete that folder whenever you like, at the cost of re-fetching if you want to rebuild a report.
 
 | File | Contents |
 |---|---|

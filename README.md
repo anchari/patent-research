@@ -110,7 +110,7 @@ Reads `USPTO_API_KEY` and `ANTHROPIC_API_KEY` from a `.env` file at the repo roo
 
 The three fetch scripts are the data-fetch layer. They live in `skills/patent-search/scripts/` and use only the Python standard library. They are called by the skill but can also be run manually to re-fetch data without re-running the full interactive workflow. Each reads the API key from `$USPTO_API_KEY`, then from `.env` in the working directory (passing it as the last positional argument still works, but exposes it in shell history). The examples below run from the repo root with `S=skills/patent-search/scripts`.
 
-Intermediate files (`*.txt`, `*.json`) are gitignored — they're scratch files regenerated each run. Only the final outputs in `data/` are committed.
+When the skill runs, it writes its intermediate files to `.patent-search/[company]-[subject]/` (gitignored), not the repo root. Any `*.txt` or `*.json` files from running the scripts by hand are gitignored too. Only the final outputs in `data/` are committed.
 
 ### fetch_patents.py
 
